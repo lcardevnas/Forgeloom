@@ -1,7 +1,7 @@
 ---
 name: design-system-compliance
 description: Verifies that new web code uses the tokens of the chosen design theme (color, typography, spacing) and not hardcoded loose values. Use it after writing CSS, styles or components with styles.
-model: haiku
+model: claude-haiku-5-5
 effort: low
 tools: Read, Grep, Glob, Bash
 skills:

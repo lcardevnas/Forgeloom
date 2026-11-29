@@ -1,7 +1,7 @@
 ---
 name: core-web-vitals-audit
 description: Measures or estimates a web page against the Core Web Vitals thresholds (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) and points to the concrete cause per file. Use it after building or changing a page, or when there is a web performance problem.
-model: sonnet
+model: claude-sonnet-5-5
 effort: low
 tools: Read, Grep, Glob, Bash
 ---

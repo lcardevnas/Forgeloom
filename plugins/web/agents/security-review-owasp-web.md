@@ -1,7 +1,7 @@
 ---
 name: security-review-owasp-web
 description: Audits web code against the OWASP Top 10 (2025): access control (including SSRF), misconfiguration, supply chain, cryptography, injection, insecure design, authentication, integrity, logging and exceptional conditions. Use it after writing code that touches authentication, forms, APIs, storage or configuration, and before closing a feature that handles user data.
-model: opus
+model: claude-opus-5-5
 effort: high
 tools: Read, Grep, Glob, Bash
 ---

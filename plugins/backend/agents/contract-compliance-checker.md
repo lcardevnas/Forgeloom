@@ -1,7 +1,7 @@
 ---
 name: contract-compliance-checker
 description: Verifies that an implemented endpoint matches the contract (acme-contracts/openapi.yaml) exactly: types, required/optional fields and status codes. Use it after implementing or modifying an endpoint, and before closing an API feature.
-model: haiku
+model: claude-haiku-5-5
 effort: low
 tools: Read, Grep, Glob, Bash
 ---

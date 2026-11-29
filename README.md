@@ -358,13 +358,13 @@ Every stack plugin also ships three shared subagents (`code-reviewer`, `test-wri
 
 Every entry follows the same three parts — *Objective*, *Must include*, *Must never assume* — the last being the one that keeps the model from filling a gap with a default that is not valid for your project. The full definitions are in `knowledge/<stack>/AGENTS.md`.
 
-Each subagent runs on the model that fits its job: Opus only where a false negative is expensive (security), Haiku for mechanical checks, Sonnet for judgment.
+Each subagent runs on the model that fits its job: Opus 5.5 only where a false negative is expensive (security), Haiku 5.5 for mechanical checks, Sonnet 5.5 for judgment. The frontmatter pins the full model ID (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), so a new model generation does not change them until they are updated here.
 
 | Model | Subagents |
 |---|---|
-| Opus (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp` |
-| Sonnet | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
-| Haiku | `explorer`, `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
+| Opus 5.5 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp` |
+| Sonnet 5.5 | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
+| Haiku 5.5 | `explorer`, `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
 
 **Web design themes.** `professional-web-design` has you pick one of four themes and apply it across the whole site, never mixing them: minimalist editorial, dark tech / SaaS, warm artisanal, corporate fintech. Palette, typography and motion for each are in `knowledge/web/design-system/themes/`. The `design-system-compliance` subagent checks that new code uses the theme's tokens.
 

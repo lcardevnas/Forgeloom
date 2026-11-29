@@ -1,7 +1,7 @@
 ---
 name: security-review-owasp-mobile
 description: Audits iOS/macOS code against the OWASP Mobile Top 10 (2024): credentials, supply chain, authentication, input validation, transport security, privacy, binary protections, misconfiguration, data storage and cryptography. Use it after writing code that touches authentication, networking, storage or secrets, and before closing a feature that handles sensitive data.
-model: opus
+model: claude-opus-5-5
 effort: high
 tools: Read, Grep, Glob, Bash
 ---

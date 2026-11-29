@@ -1,7 +1,7 @@
 ---
 name: dependency-scan
 description: Before adding or upgrading a dependency (SPM, npm, PyPI, Go, Cargo or the backend's package manager), checks for known unpatched CVEs and picks the latest stable version. Use it whenever you are about to add a new dependency to a project.
-model: haiku
+model: claude-haiku-5-5
 effort: low
 ---
 
