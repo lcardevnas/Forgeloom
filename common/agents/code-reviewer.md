@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: Reviews the current diff against the feature spec (specs/<feature>.md) and the conventions in the project's AGENTS.md/CLAUDE.md, before the user sees it. Use it after implementing and passing the hard gate, or whenever an independent review of a change is requested.
-model: sonnet
+model: claude-sonnet-5-5
 effort: high
 tools: Read, Grep, Glob, Bash
 ---

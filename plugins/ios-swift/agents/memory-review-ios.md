@@ -1,7 +1,7 @@
 ---
 name: memory-review-ios
 description: Detects retain cycles and memory leaks in Swift code: closures with strong self in long-lived Timer/NotificationCenter/Combine, non-weak delegates, long-running Tasks not cancelled in deinit. Use it after writing code with closures, observers or long-lived tasks.
-model: sonnet
+model: claude-sonnet-5-5
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---

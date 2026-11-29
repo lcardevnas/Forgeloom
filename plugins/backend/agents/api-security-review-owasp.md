@@ -1,7 +1,7 @@
 ---
 name: api-security-review-owasp
 description: Audits API endpoints and handlers against the OWASP API Security Top 10 (2023), with special focus on BOLA/IDOR (API1): ownership verification on every endpoint that receives a resource ID. Use it after writing or modifying any endpoint and before closing an API feature.
-model: opus
+model: claude-opus-5-5
 effort: high
 tools: Read, Grep, Glob, Bash
 ---
