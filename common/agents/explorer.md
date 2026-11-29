@@ -2,6 +2,7 @@
 name: explorer
 description: Explores and explains legacy code or an external library without filling the main context; read-only, returns a summary with file:line references. Use it to understand how something works before touching it, or to locate the root cause of a bug without applying changes.
 model: claude-haiku-5-5
+effort: medium
 tools: Read, Grep, Glob
 ---
 

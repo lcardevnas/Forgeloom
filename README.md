@@ -365,7 +365,7 @@ Each subagent runs on the model that fits its job: Opus 5.5 only where a false n
 |---|---|
 | Opus 5.5 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp` |
 | Sonnet 5.5 | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
-| Haiku 5.5 | `explorer`, `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
+| Haiku 5.5 | `explorer` (medium), `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
 
 **Web design themes.** `professional-web-design` applies one design across the whole site and never chooses it for you. It uses the `Design theme:` line of your `AGENTS.md`, or the design already in your code; if nothing is defined, it asks before writing any file. You can pick one of four themes (minimalist editorial, dark tech / SaaS, warm artisanal, corporate fintech), bring your own (`Design theme: custom, <path>`) or go unstyled. Palette, typography and motion for each are in `knowledge/web/design-system/themes/`. The `design-system-compliance` subagent checks that new code uses the declared design's tokens, custom ones included.
 
