@@ -1,6 +1,6 @@
 ---
 name: professional-apple-ui
-description: Apply when designing, building, restyling or reviewing SwiftUI screens for a macOS or iOS app, so they look polished, native and consistent — a soft, card-based style from ONE of 10 styles (or a custom one) as design tokens, an HTML mockup approved before any SwiftUI, and a screenshot tour looked at in light and dark before a screen counts as done. Use it for any new or changed view, sheet, toolbar, sidebar, settings pane, onboarding or empty state, when starting an Apple app's UI or picking its look, and when a screen looks unfinished, cluttered or clipped — even if the user doesn't mention design.
+description: Apply when designing, building, restyling or reviewing SwiftUI screens for a macOS or iOS app, so they look polished, native and consistent — a soft, card-based style from ONE style the user picks (10 presets, custom, or the app's existing design, never chosen silently) as design tokens, an HTML mockup approved before any SwiftUI, and a screenshot tour looked at in light and dark before a screen counts as done. Use it for any new or changed view, sheet, toolbar, sidebar, settings pane, onboarding or empty state, when starting an Apple app's UI or picking its look, and when a screen looks unfinished, cluttered or clipped — even if the user doesn't mention design.
 ---
 
 # professional-apple-ui
@@ -11,11 +11,14 @@ description: Apply when designing, building, restyling or reviewing SwiftUI scre
 
 ## Style choice
 
-**Use ONE style per project, applied through `Theme.swift` everywhere. Never mix styles or add colors outside them.**
+**Use ONE style per project, applied through `Theme.swift` (or the project's own design files) everywhere. Never mix styles or add colors outside them. The look is the user's decision: settle it before writing any file.**
 
 1. If the project's `AGENTS.md` declares `UI style: <id>` (or `docs/ui-style.json` exists), use it and do not ask.
-2. If not, the look is the user's to choose. Open `$SKILL/assets/style-gallery.html` for them (10 styles, light and dark side by side), propose the one that fits best and say why, and wait for their pick. They can also describe their own: `$SKILL/scripts/make_style.py` builds a full, AA-checked token set from a brand color.
-3. Once chosen, save it as `docs/ui-style.json`, add `UI style: <id>` to the project's `AGENTS.md`, and generate the theme with `$SKILL/scripts/make_theme.py`. The full setup (components, appearance, localization, screenshot tour, demo seed) is in `$KNOWLEDGE/project-setup.md`.
+2. **Already in the code.** Otherwise look for a design the app already has: a theme or token type, named colors in the asset catalog, shared styled components, brand or design docs. If there is one, use it as it is, say where you found it, and do not generate `Theme.swift` or replace it with one of the 10 styles. Suggest recording it as `UI style: existing, <path>`; write the line only if the user agrees. With that line, every mention of the tokens or `Theme.swift` below means those files.
+3. **Nothing defined: ask.** Open `$SKILL/assets/style-gallery.html` for them (10 styles, light and dark side by side), propose the one that fits best and say why, and wait for their pick. They can also describe their own: `$SKILL/scripts/make_style.py` builds a full, AA-checked token set from a brand color. Plain system look (native controls, no theme) is also a valid answer: record `UI style: system` and skip the theme. **Stop and wait**: create and change no file until the user answers.
+4. Once a style is chosen, save it as `docs/ui-style.json`, add `UI style: <id>` to the project's `AGENTS.md`, and generate the theme with `$SKILL/scripts/make_theme.py`. The full setup (components, appearance, localization, screenshot tour, demo seed) is in `$KNOWLEDGE/project-setup.md`.
+
+A request to build a screen is not a style choice, and neither is a "go ahead" about something else. If the user cannot answer (a non-interactive run, a subagent), end with the question as the result: do not choose, build or record anything. If the user named a look in the request or says "you choose", that is an answer: follow it and say which style you used.
 
 | Style | Feel | Type | Corners |
 |---|---|---|---|
@@ -75,7 +78,7 @@ Run it against the screenshots, in light and dark, not against the code:
 
 ## Must never assume
 
-- A style without checking the project's `AGENTS.md` / `docs/ui-style.json`, or without the user's pick.
+- A style: it comes from the project's `AGENTS.md` / `docs/ui-style.json`, its code or the user's pick, never from what seems to fit.
 - That a color pair meets contrast because both colors belong to the style: each style file lists the measured pairs, and unlisted pairs have not been checked.
 - That a screen fits because it fits in English at the default size: check the second language, the smallest window or iPhone, and the largest text size.
 - The deployment target, platforms (macOS, iPhone, iPad) or languages: read them from the project or ask.

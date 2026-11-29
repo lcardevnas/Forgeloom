@@ -18,6 +18,7 @@ These apply to every project, whatever the stack.
 - **Cross-repo work.** If a feature needs work in another repo (an endpoint, a field or a screen on another platform), never edit that repo: create the shared spec at `<contracts>/specs/<feature>.md`, or extend the existing one, with a group for that platform, so its session finds the work there. The contracts repo comes from *Related repositories* in `AGENTS.md`; if the section is missing, ask.
 - **Next steps.** When asked what is next, read the unticked `- [ ]` items in this repo's `specs/` and in this repo's group of each spec in `<contracts>/specs/`, and report them with the open questions. If the contracts repo is not reachable, say so; never guess its location.
 - **Challenge decisions.** If you think the user's decision is wrong or a clearly better option exists, say so before acting: state the concern in a sentence or two, show the better way and its trade-off, and let the user decide. Raise it once; if they confirm their choice, follow it without bringing it up again. Speak up for real risks (security, data loss, rework, breaking the spec-first or contract-first flow), not for matters of taste.
+- **Design.** The look of a UI (theme, colors, fonts, variant) is the user's decision. Before writing or restyling any page or screen, use the design `AGENTS.md` declares (`Design theme:` or `UI style:`) or the one already in the code, as it is. If neither exists, ask which look they want and wait: write no UI file and record nothing until they answer, and if nobody can answer, end with the question. A request to build a page or screen is not a choice of look; "you choose" is.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
 
 ## Skills
@@ -54,7 +55,7 @@ These apply to every project, whatever the stack.
   - Accessibility built in as you write (`accessibilityLabel`/`accessibilityHint`, Dynamic Type respected)
 - **Must never assume**:
   - That `@Observable` is available without checking the deployment target (requires iOS 17+)
-  - A visual style without checking whether the project already has its own design system (see `professional-apple-ui`)
+  - A visual style without checking whether the project already has its own design system; if none is defined, the user picks it before any screen is written (see `professional-apple-ui`)
 
 ### `professional-apple-ui`
 - **Objective**: Polished, native, consistent Apple UI: a soft card-based look from ONE of 10 styles (or a custom one) as design tokens, an HTML mockup approved before SwiftUI, and a screenshot tour looked at in light and dark before a screen counts as done. Details in `design-system/` (setup, visual system, macOS, iOS, copy and localization, review loop, one file per style).
@@ -68,7 +69,7 @@ These apply to every project, whatever the stack.
   - Build several screens in one pass, or call a screen done without looking at its screenshots
   - Let a view overlap another or extend outside its container, in any state or language
 - **Must never assume**:
-  - A style without the project's `AGENTS.md`/`docs/ui-style.json` or the user's pick
+  - A style: it comes from the project's `AGENTS.md`/`docs/ui-style.json`, its existing design in code (used as it is, `UI style: existing, <path>`) or the user's pick. **If nothing is defined, ask and wait before writing any file** (10 styles, a custom one, or the plain system look, `UI style: system`); if the user cannot answer, end with the question
   - That a color pair passes contrast unless the style's file lists it as measured
   - That a screen fits because it fits in English at the default size (check the second language, the smallest window or iPhone, the largest text size)
 

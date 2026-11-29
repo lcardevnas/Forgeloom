@@ -4,7 +4,9 @@ Part of `professional-apple-ui`. Do this before building the first screen, or wh
 
 ## 1. Choose the style with the user
 
-The look is the user's call, so show them the options instead of picking one:
+If the app already has a design in code (theme or token type, asset-catalog colors, styled components), keep it: record `UI style: existing, <path>` once the user agrees, and skip the rest of this section and section 2. If the user wants the plain system look, record `UI style: system` and skip the same parts.
+
+Otherwise the look is the user's call, so show them the options instead of picking one, and write no file until they answer:
 
 ```bash
 open "$SKILL/assets/style-gallery.html"

@@ -1,6 +1,6 @@
 ---
 name: professional-web-design
-description: Apply when designing or laying out a website so it has design-studio polish rather than a generic template look: modular type scale, spacing in multiples of a base unit, AA contrast, prefers-reduced-motion, and ONE of 4 themes (minimalist editorial, dark tech SaaS, warm artisanal, corporate fintech) applied consistently.
+description: Use before writing or restyling any web page, landing page, component or CSS, even a small one and even if the user does not mention design, so it has design-studio polish rather than a generic template look: modular type scale, spacing in multiples of a base unit, AA contrast, prefers-reduced-motion, and ONE design applied consistently: the project's own, or one the user picks (4 themes offered, never chosen silently).
 ---
 
 # professional-web-design
@@ -21,11 +21,14 @@ description: Apply when designing or laying out a website so it has design-studi
 
 ## Theme choice
 
-**Pick one of these 4 themes explicitly (or the one the user asks for) and apply it consistently across the whole site — never mix themes within the same project.**
+**The look is the user's decision. Settle it before writing any markup or CSS, apply ONE design across the whole site and never mix themes.**
 
-1. If the project's `AGENTS.md` already declares a theme, use it and do not ask.
-2. If not, propose the one that best fits according to the "Fits" column, say which one you chose and why, and wait for the user's confirmation.
-3. Once chosen, record the theme in the project's `AGENTS.md` (one line: `Design theme: <name>`), so later sessions and `design-system-compliance` respect it.
+1. **Declared.** If the project's `AGENTS.md` has a `Design theme: <name>` line, use it and do not ask. A copy of the 4-theme table (it comes with Forgeloom's `AGENTS.md`) is a catalog, not a declaration.
+2. **Already in the code.** Otherwise look for a design the project already has: CSS custom properties, a Tailwind or theme config, a component library's theme, brand or design docs. If there is one, use it as it is, say where you found it, and do not replace it with one of the 4 themes. Suggest recording it as `Design theme: custom, <path>`; write the line only if the user agrees.
+3. **Nothing defined: ask.** Offer the 4 themes (mark the one you recommend and why), the user's own design (brand colors, fonts or a reference) and a plain unstyled page. Then **stop and wait**: create and change no file until the user answers.
+4. **Record** what the user chose in `AGENTS.md`: `Design theme: <name>`, `Design theme: custom, <path>` for their own, or `Design theme: none` for unstyled, so later sessions and `design-system-compliance` respect it.
+
+A request to build a page is not a theme choice, and neither is a "go ahead" about something else. If the user cannot answer (a non-interactive run, a subagent), end with the question as the result: do not choose, build or record anything. If the user named a look in the request or says "you choose", that is an answer: follow it and say which design you used.
 
 The exact values of each theme are in the table and, in more detail (CSS tokens, measured contrast ratios, gaps), in `${CLAUDE_PLUGIN_ROOT}/knowledge/design-system/themes/<theme>.md`. Read only the file of the chosen theme.
 
@@ -40,7 +43,9 @@ Each theme file also defines what the original table left open (text and surface
 
 ## Must never assume
 
-- A theme without having chosen it or checked it in the project's `AGENTS.md`
+- A theme: it comes from the project's `AGENTS.md`, its code or the user's answer, never from what seems to fit
+- That one of the 4 themes has to be used: the project's own design is always valid
+- A variant (for example light or dark in corporate fintech): if the declaration does not say which and the code does not show it, ask that too before writing
 - That a color pair meets AA contrast just because both colors belong to the theme: each theme file lists the pairs that were measured (all pass 4.5:1), and pairs that are not listed have not been checked (for example, text over the dark theme's full gradient cannot pass)
 
 ## Accumulated stack knowledge
