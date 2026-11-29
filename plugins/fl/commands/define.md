@@ -14,7 +14,7 @@ Argument received: `$ARGUMENTS` (may be empty).
 
 1. Go to the repo root (`git rev-parse --show-toplevel`; if it is not a git repo, the current directory).
 2. Check whether `AGENTS.md` exists at that root.
-   - **It does not exist** → case **0.1, charter** (project from scratch).
+   - **It does not exist** → case **0.1, charter** (project from scratch). If the repo already has code, suggest `/fl:init` first: it records the stack from the real code and adds the Working rules, and then `/fl:define` takes the feature path.
    - **It exists** → case **0.2, spec** (feature on an existing project). Read it in full before continuing: the stack and architecture are already decided there and are not decided again.
 3. Tell the user in one line which case you detected and why. If the user had said explicitly in the chat the opposite (e.g. "this is a new feature" with no AGENTS.md), follow what the user says and point out the inconsistency.
 
@@ -22,7 +22,7 @@ Argument received: `$ARGUMENTS` (may be empty).
 
 Talk it through to close whatever is missing. Ask concrete questions, a few at a time, and do not treat anything as decided that the user has not said. If this was already discussed earlier in the conversation, do not repeat it: use it.
 
-- Case **0.2**: ground the questions in the real code (read `AGENTS.md`, the architecture and the files the feature touches). That is the advantage of defining here rather than in a separate chat. Also settle **which repos the feature needs work in** (this one only, or also the backend, the app, ...). If `AGENTS.md` has a *Related repositories* section, it tells you where the contracts repo and the sibling repos are.
+- Case **0.2**: ground the questions in the real code (read `AGENTS.md`, the architecture and the files the feature touches). That is the advantage of defining here rather than in a separate chat. If the foundation sections of `AGENTS.md` carry `Open question:` lines (left by `/fl:init`), tell the user which ones this feature depends on and settle them first, updating that section only after their OK. Also settle **which repos the feature needs work in** (this one only, or also the backend, the app, ...). If `AGENTS.md` has a *Related repositories* section, it tells you where the contracts repo and the sibling repos are.
 - Case **0.1**: there is no code to read; focus on technical stack, hosting/infrastructure, general architecture and planned commands (build, test, lint). Ask whether the project spans several repos (one per stack plus a contracts repo); if so, ask for the folder names, because a session in one repo has to know where the contracts repo is. Suggest the convention `<ProjectName><Suffix>` in PascalCase, with the suffix `AppleApp`, `AndroidApp`, `Backend`, `Website` or `Contracts` (for example `AcmeProductBackend`).
 
 ## Step 2 — Write the files
@@ -50,6 +50,10 @@ These apply to every project, whatever the stack.
 - **Git flow.** Every repo uses git flow, with plain git. Right after `git init`, run `git symbolic-ref HEAD refs/heads/develop`: work starts on `develop` and the first commit is made there. `main` appears with the first release and holds released commits only, each tagged `vX.Y.Z`. After that: `feature/<name>` from `develop`, `release/X.Y.Z` for a release in flight, `hotfix/X.Y.Z` from `main` for urgent fixes; merge with `--no-ff`.
 - **Commits.** English, conventional style (`feat(scope): ...`), 2 lines at most: a subject under about 72 characters and, only if it adds something the subject cannot, one line of context. **Never** add `Co-Authored-By` or any other attribution trailer, even if a tool suggests one.
 - **Language.** Every `.md` file and every other document (specs, ADRs, READMEs, comments, OpenAPI descriptions) is written in English, whatever language the user chats in.
+- **Cross-repo work.** If a feature needs work in another repo (an endpoint, a field or a screen on another platform), never edit that repo: create the shared spec at `<contracts>/specs/<feature>.md`, or extend the existing one, with a group for that platform, so its session finds the work there. The contracts repo comes from *Related repositories* in `AGENTS.md`; if the section is missing, ask.
+- **Next steps.** When asked what is next, read the unticked `- [ ]` items in this repo's `specs/` and in this repo's group of each spec in `<contracts>/specs/`, and report them with the open questions. If the contracts repo is not reachable, say so; never guess its location.
+- **Challenge decisions.** If you think the user's decision is wrong or a clearly better option exists, say so before acting: state the concern in a sentence or two, show the better way and its trade-off, and let the user decide. Raise it once; if they confirm their choice, follow it without bringing it up again. Speak up for real risks (security, data loss, rework, breaking the spec-first or contract-first flow), not for matters of taste.
+- **Design.** The look of a UI (theme, colors, fonts, variant) is the user's decision. Before writing or restyling any page or screen, use the design `AGENTS.md` declares (`Design theme:` or `UI style:`) or the one already in the code, as it is. If neither exists, ask which look they want and wait: write no UI file and record nothing until they answer, and if nobody can answer, end with the question. A request to build a page or screen is not a choice of look; "you choose" is.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
 ```
 
@@ -60,7 +64,7 @@ Based on everything discussed, write the spec in Markdown (use `$ARGUMENTS` as t
 - **Objective**: what problem it solves, in one sentence.
 - **Scope**: including what is explicitly out of scope.
 - **Constraints**: performance, compatibility, security.
-- **Acceptance criteria**: a verifiable checklist (`- [ ]`), every item checkable with a test or a concrete check.
+- **Acceptance criteria**: a verifiable checklist (`- [ ]`), every item checkable with a test or a concrete check. Items are ticked as they are met; a group with every box ticked is done.
 - **Relevant prior decisions**: a link to the ADR in `decisions/` if there is one.
 
 Take the stack and architecture already fixed in `AGENTS.md` as given; do not repeat or change them.
@@ -68,7 +72,7 @@ Take the stack and architecture already fixed in `AGENTS.md` as given; do not re
 **Where it goes depends on how many repos the feature needs:**
 
 - **One repo** → `specs/<feature-name>.md` in this repo.
-- **More than one repo** (for example the app needs an endpoint the backend does not have yet) → **one shared spec** at `<contracts repo>/specs/<feature-name>.md`, found through *Related repositories* in `AGENTS.md` (ask the user if that section is missing). It has the same sections, but **Acceptance criteria** is grouped under one `### <Platform>` heading per repo involved (`### iOS`, `### Backend`, ...): each group holds only what that repo must satisfy, checkable with that repo's own tests, so each repo's session can work from its group alone. If the contracts repo is outside the working directory and writing there is denied, tell the user to restart with `claude --add-dir <that folder>`; do not write the spec anywhere else.
+- **More than one repo** (for example the app needs an endpoint the backend does not have yet) → **one shared spec** at `<contracts repo>/specs/<feature-name>.md`, found through *Related repositories* in `AGENTS.md` (ask the user if that section is missing). It has the same sections, but **Acceptance criteria** is grouped under one `### <Platform>` heading per repo involved (`### iOS`, `### Backend`, ...): each group holds only what that repo must satisfy, checkable with that repo's own tests, so each repo's session can work from its group alone. This is also how another platform learns it has work: the spec is the handoff, so create it, or add the group to the existing one, before continuing. If the contracts repo is outside the working directory and writing there is denied, tell the user to restart with `claude --add-dir <that folder>`; do not write the spec anywhere else.
 
 **Contract change.** If the feature needs new or changed endpoints or payloads, propose the change to `<contracts repo>/openapi.yaml` (contract-first: the contract is updated **before** the endpoint exists). Show the proposed diff and apply it only after the user's OK. Never make an incompatible change to a published contract without a new version (`/v2/`). What was not decided (a field type, an error code) goes in as `x-open-question`, not as a guess.
 

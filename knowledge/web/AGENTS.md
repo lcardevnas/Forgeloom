@@ -14,6 +14,10 @@ These apply to every project, whatever the stack.
 - **Git flow.** Every repo uses git flow, with plain git. Right after `git init`, run `git symbolic-ref HEAD refs/heads/develop`: work starts on `develop` and the first commit is made there. `main` appears with the first release and holds released commits only, each tagged `vX.Y.Z`. After that: `feature/<name>` from `develop`, `release/X.Y.Z` for a release in flight, `hotfix/X.Y.Z` from `main` for urgent fixes; merge with `--no-ff`.
 - **Commits.** English, conventional style (`feat(scope): ...`), 2 lines at most: a subject under about 72 characters and, only if it adds something the subject cannot, one line of context. **Never** add `Co-Authored-By` or any other attribution trailer, even if a tool suggests one.
 - **Language.** Every `.md` file and every other document (specs, ADRs, READMEs, comments, OpenAPI descriptions) is written in English, whatever language the user chats in.
+- **Cross-repo work.** If a feature needs work in another repo (an endpoint, a field or a screen on another platform), never edit that repo: create the shared spec at `<contracts>/specs/<feature>.md`, or extend the existing one, with a group for that platform, so its session finds the work there. The contracts repo comes from *Related repositories* in `AGENTS.md`; if the section is missing, ask.
+- **Next steps.** When asked what is next, read the unticked `- [ ]` items in this repo's `specs/` and in this repo's group of each spec in `<contracts>/specs/`, and report them with the open questions. If the contracts repo is not reachable, say so; never guess its location.
+- **Challenge decisions.** If you think the user's decision is wrong or a clearly better option exists, say so before acting: state the concern in a sentence or two, show the better way and its trade-off, and let the user decide. Raise it once; if they confirm their choice, follow it without bringing it up again. Speak up for real risks (security, data loss, rework, breaking the spec-first or contract-first flow), not for matters of taste.
+- **Design.** The look of a UI (theme, colors, fonts, variant) is the user's decision. Before writing or restyling any page or screen, use the design `AGENTS.md` declares (`Design theme:` or `UI style:`) or the one already in the code, as it is. If neither exists, ask which look they want and wait: write no UI file and record nothing until they answer, and if nobody can answer, end with the question. A request to build a page or screen is not a choice of look; "you choose" is.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
 
 ## Skills
@@ -28,7 +32,11 @@ These apply to every project, whatever the stack.
 - **Must never**:
   - Invent a new palette per page within the same site
   - Use more than 2 type families without an explicit request
-- **Theme choice**: pick ONE of the 4 themes explicitly (or the one the user asks for) and apply it consistently across the whole site — **never mix themes within the same project**. Each theme is detailed in `design-system/themes/<theme>.md`; the chosen theme is recorded in the project's own `AGENTS.md`.
+- **Theme choice**: the look is the user's decision. Use the `Design theme: <name>` line of the project's `AGENTS.md`; if there is none, the design already in the code (tokens, theme config, brand docs), as it is. **If nothing is defined, ask and wait before writing any file**: offer the 4 themes below, the user's own design, or a plain unstyled page. If the user cannot answer, end with the question. Record the answer as `Design theme: <name>` (or `custom, <path>`, or `none`) and **never mix themes within the same project**. The table below is a catalog, not a declaration. Each theme is detailed in `design-system/themes/<theme>.md`.
+- **Must never assume**:
+  - A theme: it comes from the project's `AGENTS.md`, its code or the user's answer, never from what seems to fit
+  - That one of the 4 themes has to be used: the project's own design is always valid
+  - A variant (for example light or dark in corporate fintech): if the declaration does not say which and the code does not show it, ask that too before writing
 
 | Theme | Palette | Typography | Motion | Fits |
 |---|---|---|---|---|
@@ -102,9 +110,10 @@ These apply to every project, whatever the stack.
 ### `design-system-compliance`
 - **Objective**: Verify use of the chosen theme.
 - **Must review / do**:
-  - That new code uses the theme's tokens (color/typography/spacing from the 4-theme table), not loose values
+  - That new code uses the declared design's tokens (color/typography/spacing from the 4-theme table, or from the path in `Design theme: custom, <path>`), not loose values
 - **Must never**:
   - Approve a hardcoded value that should come from the theme
+  - Pick a theme when the project declares none, or check a custom design against the 4 themes
 
 ## Cross-cutting
 
