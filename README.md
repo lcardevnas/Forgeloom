@@ -330,7 +330,7 @@ Every repo uses **git flow** from its first commit: `develop` is created at `git
 
 ## Working rules
 
-Seven rules apply to every project, whatever the stack. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
+Ten rules apply to every project, whatever the stack. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
 
 | Rule | What it says |
 |---|---|
@@ -341,6 +341,8 @@ Seven rules apply to every project, whatever the stack. They are in each stack's
 | Next steps | "What is next" reads the unticked acceptance criteria in this repo's specs and in its group of the contracts specs. |
 | Challenge decisions | If a decision looks wrong or a clearly better option exists, it says so once, shows the alternative and lets you decide; then it follows your choice. |
 | Design | It never chooses a look for you: it uses the design declared in `AGENTS.md` or already in the code, and if there is none it asks and waits before writing any UI file. |
+| Code | Simplest version first: a new file, abstraction, option or dependency must say why the simpler one is not enough. No drive-by refactors, no dead code or speculative defensive code, comments only for the non-obvious why. |
+| Tests | Behaviour, not lines: the main path plus the one edge case that would hurt. Extends existing tests and runs only those for what changed. |
 | Final summaries | What changed and what needs your decision or review, straight to the point; no long explanations unless you ask. |
 
 These are instructions the model follows, not a hook that blocks: the commit gate checks secrets and dependencies, not the commit message.
