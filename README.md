@@ -73,7 +73,7 @@ claude plugin install ios-swift@forgeloom --scope project   # or: web, backend
 | Plugin | Gives you |
 |---|---|
 | `fl` | The commands `/fl:init`, `/fl:define`, `/fl:fix`, `/fl:promote`, `/fl:import` and the scripts that check a source spec and verify an import. Independent of the stack, so the command names never change with the stack you install. |
-| `ios-swift` | (installs `fl` too) 8 skills (with 10 UI styles), 4 audit subagents, 3 shared subagents, the commit gate. |
+| `ios-swift` | (installs `fl` too) 9 skills (with 10 UI styles), 4 audit subagents, 3 shared subagents, the commit gate. |
 | `web` | (installs `fl` too) 4 skills (with 4 design themes), 4 audit subagents, 3 shared subagents, the commit gate. |
 | `backend` | (installs `fl` too) 4 skills, 2 audit subagents, 3 shared subagents, the commit gate. |
 
@@ -355,7 +355,7 @@ Every stack plugin also ships three shared subagents (`code-reviewer`, `test-wri
 
 | Stack | Skills | Audit subagents |
 |---|---|---|
-| `ios-swift` | `swift-high-standard`, `swift6-concurrency`, `modern-swiftui`, `professional-apple-ui` (10 styles), `swift-testing`, `swiftdata-persistence`, `networking-async-await`, `privacy-manifest` | `security-review-owasp-mobile`, `accessibility-review-ios`, `memory-review-ios`, `performance-review-ios` |
+| `ios-swift` | `swift-high-standard`, `swift6-concurrency`, `modern-swiftui`, `professional-apple-ui` (10 styles), `app-icon`, `swift-testing`, `swiftdata-persistence`, `networking-async-await`, `privacy-manifest` | `security-review-owasp-mobile`, `accessibility-review-ios`, `memory-review-ios`, `performance-review-ios` |
 | `web` | `professional-web-design` (4 themes), `core-web-vitals`, `technical-seo`, `web-accessibility` | `security-review-owasp-web`, `core-web-vitals-audit`, `accessibility-audit-web`, `design-system-compliance` |
 | `backend` | `api-design-contract-first`, `database-design`, `auth-patterns`, `observability-logging` | `api-security-review-owasp`, `contract-compliance-checker` |
 
@@ -372,6 +372,8 @@ Each subagent runs on the model that fits its job: Opus 5.5 only where a false n
 **Web design themes.** `professional-web-design` applies one design across the whole site and never chooses it for you. It uses the `Design theme:` line of your `AGENTS.md`, or the design already in your code; if nothing is defined, it asks before writing any file. You can pick one of four themes (minimalist editorial, dark tech / SaaS, warm artisanal, corporate fintech), bring your own (`Design theme: custom, <path>`) or go unstyled. Palette, typography and motion for each are in `knowledge/web/design-system/themes/`. The `design-system-compliance` subagent checks that new code uses the declared design's tokens, custom ones included.
 
 **Apple UI styles.** `professional-apple-ui` gives macOS and iOS apps one soft, card-based look on a native shell, from one of ten styles (Mint Studio, Sky Harbor, Lavender Loft, Peach Bakery, Sage Garden, Butter Sun, Blush Petal, Aqua Pool, Terracotta Clay, Indigo Ink) or a custom one built from a brand color. An app that already has its own design keeps it; otherwise the user picks the style in a gallery that shows each one in light and dark. The style is recorded once per project, and `Theme.swift` is generated from it. Every screen then goes through a design brief, an HTML mockup the user approves before any SwiftUI, and a screenshot tour reviewed in light and dark against a checklist. The skill bundles the scripts for this (style builder with a contrast check, theme generator, mockup starter) and templates for shared components, appearance, localization and the screenshot tour. Tokens, measured contrast and the platform rules are in `knowledge/ios-swift/design-system/`.
+
+**Apple app icons.** `app-icon` makes iOS, iPadOS and macOS icons Icon Composer files with Default, Dark and tinted appearances. Apple limits the rest: watchOS uses Icon Composer with a single appearance, and tvOS uses a layered image stack in the asset catalog, also with a single appearance.
 
 **The commit gate** (`common/hooks/`) runs before every `git commit` that Claude Code performs, and blocks it when:
 

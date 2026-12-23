@@ -75,6 +75,16 @@ These apply to every project, whatever the stack.
   - That a color pair passes contrast unless the style's file lists it as measured
   - That a screen fits because it fits in English at the default size (check the second language, the smallest window or iPhone, the largest text size)
 
+### `app-icon`
+- **Objective**: App icons built from layers that every target platform can render.
+- **Must include**:
+  - iOS, iPadOS, macOS: an Icon Composer `.icon` (1024×1024) with Default (light), Dark and Mono (tinted and clear) checked
+  - watchOS: an Icon Composer `.icon` (1088×1088), single appearance
+  - tvOS: a layered image stack in the asset catalog (2-5 layers, 800×480), single appearance; Icon Composer does not build it
+- **Must never assume**:
+  - A design: use the project's brand or icon, or ask
+  - That a flat PNG or only the light version is enough, or that watchOS and tvOS have dark or tinted variants
+
 ### `swift-testing`
 - **Objective**: Tests that use Swift Testing as the default framework.
 - **Must include**:
