@@ -29,6 +29,7 @@ AI assistants fail in predictable ways: they start coding from a vague sentence,
 - **Bugs fixed with proof.** `/fl:fix` finds the root cause first, writes a test that fails for the bug's reason, then makes the minimal fix.
 - **Your stack's conventions applied while the code is written.** Skills for Swift 6 concurrency, SwiftUI, SwiftData, Core Web Vitals, WCAG, API contracts and more, each with a *Must never assume* part that stops the model from using a default that is wrong for your project.
 - **A review before you look.** Audit subagents (OWASP, accessibility, performance, memory, contract compliance) and a `code-reviewer` that checks the diff against the spec, criterion by criterion.
+- **A security audit of what is deployed.** `production-security-audit` tests the live site, API or shipped app, not only its code, and answers GO, NO-GO or INCOMPLETE with evidence.
 - **A commit gate.** A hook blocks a commit that adds a secret or a dependency with a known vulnerability (checked against [OSV.dev](https://osv.dev)).
 - **Interfaces that look designed, on Apple and on the web.** Even if you give no design directives, you choose between 2-3 animated mockups drawn from what your product is about, with typography, depth, spring and keyframe motion, and one element people remember. Apple apps come in one of ten native-feeling styles and are looked at in light and dark; web pages load and come alive as people scroll.
 - **Lessons that compound.** `/fl:promote` turns what a project taught you into a pattern every later project of that stack inherits.
@@ -226,6 +227,20 @@ or point it at a written report: `/fl:fix bugs/123.md`. In order:
 5. **Verification**: the test turns green, the suite and lint pass, `code-reviewer` runs on the diff.
 6. **Commit with the regression test** (you make the commit). A repeatable pattern suggests `/fl:promote`.
 
+#### Before and after going live
+
+The OWASP subagents read the code of a change. `production-security-audit` checks what is really deployed: exposed files, TLS and headers, secrets in the public bundles or in the shipped app, access between two real accounts, infrastructure, backups and alerts. Run it twice:
+
+1. **Before the launch, on a staging that matches production, in active mode.** This is the thorough pass: it signs in with your test accounts and sends harmless payloads.
+
+   ```text
+   Use the production-security-audit subagent on https://staging.acme.com and https://api.staging.acme.com. I own both and authorize the audit. Mode: active. Test accounts: tokens in $USER_A_TOKEN, $USER_B_TOKEN and $ADMIN_TOKEN.
+   ```
+
+2. **After deploying, on production, in passive mode** (the default): only what a normal visitor would request. Repeat it after each significant deploy.
+
+It returns findings with evidence, a table of 14 areas and a verdict: **NO-GO** (an open critical or high finding), **INCOMPLETE** (something could not be checked, and it says what is missing) or **GO**. Without your authorization in the prompt it sends no request. For an Apple app, also give it the path of the `.ipa`, `.app` or `.xcarchive` you distribute. With several repos, run it once, from the repo of the main target, listing every host.
+
 #### A SwiftUI screen (iOS/macOS)
 
 With the `ios-swift` plugin, any request to create or change a screen follows `professional-apple-ui`; you do not need to name it. For a new screen:
@@ -279,6 +294,7 @@ If the source came from the `chat-to-source-spec.md` interview, `/fl:import` run
 | Define a new product as an import-ready source spec | paste `prompts/chat-to-source-spec.md` as the first message of a chat, then `source-check.sh` | same as Claude Code | same as Claude Code |
 | Split an existing all-in-one spec (creates the repos) | `/fl:import <source.md>` | paste `prompts/import-spec.md`, then run `plugins/fl/scripts/import-check.sh` yourself | same as Codex |
 | Reviewer / test-writer | subagents (`code-reviewer`, `test-writer`) | a second session: "review this diff against `specs/<feature>.md` and the checklists in `AGENTS.md`" | same as Codex |
+| Audit of the deployed product | `production-security-audit` subagent | a separate session: paste the body of `common/agents/production-security-audit.md`, then the targets, authorization and mode | same as Codex |
 | Commit gate | plugin hook | `git` pre-commit hook (below) | `git` pre-commit hook (below) |
 | Promote a lesson | `/fl:promote` | write `knowledge/<stack>/patterns/<slug>.md` by hand from `templates/pattern.md`, commit | same as Codex |
 
@@ -350,9 +366,9 @@ These are instructions the model follows, not a hook that blocks: the commit gat
 
 ## What each plugin gives you
 
-Every stack plugin also ships three shared subagents (`code-reviewer`, `test-writer`, `explorer`), the commit-gate hook and the `dependency-scan` skill.
+Every stack plugin also ships four shared subagents (`code-reviewer`, `test-writer`, `explorer`, `production-security-audit`), the commit-gate hook and the `dependency-scan` skill.
 
-**Skills** inform code as it is written. **Subagents** audit code already written, in an isolated pass.
+**Skills** inform code as it is written. **Subagents** audit code already written, in an isolated pass; `production-security-audit` audits the deployed product.
 
 | Stack | Skills | Audit subagents |
 |---|---|---|
@@ -366,7 +382,7 @@ Each subagent runs on the model that fits its job: Opus 5.5 only where a false n
 
 | Model | Subagents |
 |---|---|
-| Opus 5.5 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp` |
+| Opus 5.5 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp`, `production-security-audit` |
 | Sonnet 5.5 | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
 | Haiku 5.5 | `explorer` (medium), `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
 
@@ -397,7 +413,7 @@ forgeloom/
 │   ├── web/        { AGENTS.md, design-system/{themes/}, patterns/ }
 │   └── backend/    { AGENTS.md, patterns/ }
 ├── common/                           # shared across all stacks
-│   ├── agents/                       # code-reviewer, test-writer, explorer
+│   ├── agents/                       # code-reviewer, test-writer, explorer, production-security-audit
 │   ├── skills/dependency-scan/
 │   └── hooks/                        # hooks.json, pre-commit-gate.sh, secret-scan.sh, dependency-scan.sh
 ├── plugins/
@@ -431,6 +447,7 @@ Behaviors that were verified against a real install and are worth knowing:
 - **The OpenAPI conversion keeps the source text but does not fill gaps.** Each operation carries its source lines verbatim in `description`; types, required fields, status codes and auth that the source never states are left empty and marked `x-open-question`. The result is a skeleton the contract review must complete, not a finished contract. The lint checks structure (valid YAML and OpenAPI, no dangling `$ref`), not style completeness: Redocly's `recommended` rules (servers, security, summaries, operationIds) would demand facts the source never states, so they are off by default; set `FL_IMPORT_LINT_CMD` for a stricter ruleset. The linter is required and is not bundled.
 - **Sessions do not talk to each other.** A session that needs work in another repo leaves it in the contracts repo (shared spec and `openapi.yaml`) and you start the other repo's session. This is deliberate: it works the same in Codex and Cursor, and no session directs another unseen.
 - **The design question needs the Working rules to be reliable.** The design skills ask before writing UI, but a skill only acts when the model loads it; in tests, Haiku 5.5 in a repo without the Working rules built a page without loading it. Run `/fl:init` so the *Design* rule is always in context, also in repos set up before that rule existed.
+- **`production-security-audit` is not a penetration test.** It goes through a fixed list with the tools already installed, and marks what it could not check as "not verified". A passive run never reaches GO, because access control and input handling need active tests. Its limits (listed hosts only, request rate, no destructive payloads) are instructions, not enforcement: keep permission prompts on, above all on production. For a product that handles money or health data, also hire a human test.
 - **Design motion has requirements.** The Apple motion template needs iOS 17 / macOS 14, and Liquid Glass and zoom transitions need newer systems (the guide gives the fallback). On the web, page transitions and scroll-linked depth only play in browsers that support them; the rest of the page works the same. HyperFrames is not bundled: it needs Node.js 22.19+, FFmpeg (`brew install ffmpeg` on macOS) and a headless Chrome that it downloads itself. Without them, heroes are made in CSS, SVG or canvas.
 - **Theme palettes are AA-checked, and the dark theme has a gradient limit.** Each theme's colors were adjusted so the listed pairs reach 4.5:1 as normal text (for example the terracotta accent on the editorial background, or the mustard accent on cream); every pair is measured in the theme file, next to the value it replaced. Text cannot sit directly over the dark theme's full violet→cyan gradient, because no single text color passes on both ends.
 
