@@ -1,7 +1,7 @@
 ---
 name: accessibility-review-ios
 description: Audits the accessibility of iOS/SwiftUI views against Apple's guidelines / WCAG 2.1 AA: VoiceOver labels, contrast, Dynamic Type, reading order and touch targets. Use it after writing or modifying UI.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---

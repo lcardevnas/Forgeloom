@@ -1,7 +1,7 @@
 ---
 name: performance-review-ios
 description: Detects expensive work in the wrong place and rendering problems in iOS/SwiftUI code: heavy network/disk/compute on the main thread, lists without stable identity, images not resized. Use it when there is a performance problem or before closing a screen with lists/images.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---

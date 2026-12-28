@@ -1,7 +1,7 @@
 ---
 name: test-writer
 description: Generates tests from the acceptance criteria of a spec (specs/<feature>.md), or a regression test that reproduces a bug. Use it when acceptance criteria are written down and tests are missing.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---

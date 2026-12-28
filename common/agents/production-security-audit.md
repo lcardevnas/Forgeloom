@@ -1,7 +1,7 @@
 ---
 name: production-security-audit
 description: Audits a deployed product from the outside in (live web, API, shipped iOS/macOS app and its infrastructure) and returns a GO / NO-GO / INCOMPLETE verdict with evidence. Use it on a production-like staging before a launch, and on production after each significant deploy. It complements the OWASP code reviews, it does not replace them. Give it the targets, the environment, who authorized the audit and whether active tests are allowed.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Grep, Glob, Bash
 ---
