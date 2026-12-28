@@ -18,19 +18,19 @@
     {
       "name": "ios-swift",
       "source": "./plugins/ios-swift",
-      "description": "Skills and subagents for iOS/macOS in Swift: Swift standards, Swift 6 concurrency, SwiftUI, polished Apple UI with 10 styles, mockups to choose from and motion, Icon Composer app icons, Swift Testing, SwiftData, networking, privacy manifest; OWASP Mobile, accessibility, memory and performance audits.",
+      "description": "Skills and subagents for iOS/macOS in Swift: Swift standards, Swift 6 concurrency, SwiftUI, polished Apple UI with 10 styles, mockups to choose from and motion, Icon Composer app icons, Swift Testing, SwiftData, networking, privacy manifest; OWASP Mobile, accessibility, memory and performance audits; security audit of the shipped app.",
       "category": "development"
     },
     {
       "name": "web",
       "source": "./plugins/web",
-      "description": "Skills and subagents for web: studio-grade design (mockups to choose from, typography, motion, 4 themes), Core Web Vitals, technical SEO, WCAG 2.2 accessibility; OWASP Top 10, Core Web Vitals, accessibility and design-system compliance audits.",
+      "description": "Skills and subagents for web: studio-grade design (mockups to choose from, typography, motion, 4 themes), Core Web Vitals, technical SEO, WCAG 2.2 accessibility; OWASP Top 10, Core Web Vitals, accessibility and design-system compliance audits; security audit of the deployed site.",
       "category": "development"
     },
     {
       "name": "backend",
       "source": "./plugins/backend",
-      "description": "Skills and subagents for backend (language-agnostic): contract-first API, database, auth, observability; OWASP API Security and OpenAPI contract compliance audits.",
+      "description": "Skills and subagents for backend (language-agnostic): contract-first API, database, auth, observability; OWASP API Security and OpenAPI contract compliance audits; security audit of the deployed API.",
       "category": "development"
     }
   ]
