@@ -1,35 +1,55 @@
 ---
-description: Turns a definition into a written artifact. New project (no AGENTS.md) → charter (AGENTS.md + decisions/0001-foundation.md). Feature on an existing project (AGENTS.md present) → specs/<feature>.md, or a shared spec in the contracts repo when the feature needs more than one repo.
-argument-hint: "[project or feature name]"
+description: Turns a definition into a written artifact. New project (no AGENTS.md) → charter (AGENTS.md + decisions/0001-foundation.md). Existing project (AGENTS.md present) → specs/<feature>.md, one per feature when the definition covers several, or a shared spec in the contracts repo when a feature needs more than one repo. Settles the open questions and the acceptance criteria with the user, with a recommendation for each.
+argument-hint: "[project or feature name | path to a definition file]"
 disable-model-invocation: true
 ---
 
 # /fl:define
 
-You turn a spoken definition into an artifact that outlives the session. There are two distinct cases and they are NOT mixed: *foundation* decisions (stack, hosting, architecture) are permanent context and do not belong inside a feature spec; a feature on an existing project produces only its spec.
+You turn a definition (spoken in the chat, or written in a file) into an artifact that outlives the session. There are two distinct cases and they are NOT mixed: *foundation* decisions (stack, hosting, architecture) are permanent context and do not belong inside a feature spec; work on an existing project produces only specs, one per feature.
 
-Argument received: `$ARGUMENTS` (may be empty).
+Argument received: `$ARGUMENTS` (may be empty). If it is the path of an existing file, that file is the definition: read it whole before asking anything, and do not edit it. Otherwise it is a name or a short description, and the definition is what the user has said in the chat.
 
 ## Step 0 — Detect the case
 
 1. Go to the repo root (`git rev-parse --show-toplevel`; if it is not a git repo, the current directory).
 2. Check whether `AGENTS.md` exists at that root.
    - **It does not exist** → case **0.1, charter** (project from scratch). If the repo already has code, suggest `/fl:init` first: it records the stack from the real code and adds the Working rules, and then `/fl:define` takes the feature path.
-   - **It exists** → case **0.2, spec** (feature on an existing project). Read it in full before continuing: the stack and architecture are already decided there and are not decided again.
+   - **It exists** → case **0.2, spec** (one or more features on an existing project). Read it in full before continuing: the stack and architecture are already decided there and are not decided again.
 3. Tell the user in one line which case you detected and why. If the user had said explicitly in the chat the opposite (e.g. "this is a new feature" with no AGENTS.md), follow what the user says and point out the inconsistency.
 
 ## Step 1 — Define
 
-Talk it through to close whatever is missing. Ask concrete questions, a few at a time, and do not treat anything as decided that the user has not said. If this was already discussed earlier in the conversation, do not repeat it: use it.
+Talk it through to close whatever is missing. Ask concrete questions, a few at a time, and do not treat anything as decided that the user has not said. If this was already discussed earlier in the conversation, or the definition file says it, do not repeat it: use it.
+
+**Every question carries your recommendation**: the option you would take and why, in one line, grounded in the code, `AGENTS.md` or the definition, plus the real alternatives. If nothing supports a recommendation (a price, a legal limit, a date), say so and just ask. A recommendation is a proposal: it becomes a decision only when the user accepts it ("go with your recommendations" accepts the ones you have shown, not later ones). What they prefer to leave open stays an open question.
 
 - Case **0.2**: ground the questions in the real code (read `AGENTS.md`, the architecture and the files the feature touches). That is the advantage of defining here rather than in a separate chat. If the foundation sections of `AGENTS.md` carry `Open question:` lines (left by `/fl:init`), tell the user which ones this feature depends on and settle them first, updating that section only after their OK. Also settle **which repos the feature needs work in** (this one only, or also the backend, the app, ...). If `AGENTS.md` has a *Related repositories* section, it tells you where the contracts repo and the sibling repos are.
-- Case **0.1**: there is no code to read; focus on technical stack, hosting/infrastructure, general architecture and planned commands (build, test, lint). Ask whether the project spans several repos (one per stack plus a contracts repo); if so, ask for the folder names, because a session in one repo has to know where the contracts repo is. Suggest the convention `<ProjectName><Suffix>` in PascalCase, with the suffix `AppleApp`, `AndroidApp`, `Backend`, `Website` or `Contracts` (for example `AcmeProductBackend`).
+- Case **0.1**: there is no code to read; focus on technical stack, hosting/infrastructure, general architecture and planned commands (build, test, lint). Ask whether the project spans several repos (one per stack plus a contracts repo); if so, ask for the folder names, because a session in one repo has to know where the contracts repo is. Suggest the convention `<ProjectName><Suffix>` in PascalCase, with the suffix `AppleApp`, `AndroidApp`, `Backend`, `Website` or `Contracts` (for example `AcmeProductBackend`). If the definition also describes features, do not define them now: list them in the wrap-up.
+
+### Case 0.2 — One spec or several
+
+Decide this before the detailed questions. A feature gets its own spec when it delivers something useful by itself and can be implemented and checked without the others. Do not split by technical layer (model, API, UI) or by platform (that is one shared spec), and do not split what only makes sense together: if in doubt, keep it as one.
+
+- **One feature** → say so in one line and go on with it.
+- **Several** → show the split and **wait for the user's OK before writing any file**:
+  - a table in implementation order: spec name (kebab-case), what it delivers in one sentence, which specs it depends on, which repos it needs, and whether a spec for it already exists;
+  - any part of the definition that fits in no spec, or that you would leave out. Nothing is dropped silently;
+  - the questions whose answer changes the split or affects several specs, with your recommendations. Ask them here, once.
+
+  If nobody can answer, end with this proposal and write nothing. If the definition is an all-in-one document for a product with several repos whose text must be kept word for word, point the user to `/fl:import` instead.
+
+Then define the features **one at a time**, in that order:
+
+1. **Open questions.** Go through what the definition leaves undecided, contradicts or does not mention but the implementation needs (failure, empty and offline states, permissions, limits), only where it applies to this feature. If its spec already exists, start from the open questions in it.
+2. **Acceptance criteria.** Propose the checklist yourself, from what was decided: the main path and the failures that matter, each item checkable. The user corrects or approves it; do not ask them to write it from scratch.
+3. **Write its spec** (Step 2) as soon as it is approved, then go on to the next feature. If the user stops halfway, the remaining features go in the wrap-up, with what was already decided for them.
 
 ## Step 2 — Write the files
 
-Write the files when you finish (do not just describe them). **Never overwrite a file that already exists without asking first.**
+Write the files when what goes in them is settled (do not just describe them). **Never overwrite a file that already exists without asking first.**
 
-The rule that overrides everything else: **do not add anything that was not explicitly discussed. If something was left ambiguous or undecided, mark it as an "open question" instead of assuming it** (in the charter that means not inventing a hosting provider that was never discussed; in the spec, not inventing an acceptance criterion nobody asked for).
+The rule that overrides everything else: **do not add anything that was not explicitly discussed. If something was left ambiguous or undecided, mark it as an "open question" instead of assuming it** (in the charter that means not inventing a hosting provider that was never discussed; in the spec, not writing an acceptance criterion the user has not approved). A proposal the user accepted counts as discussed.
 
 ### Case 0.1 — Charter
 
@@ -67,13 +87,15 @@ In a backend or contracts repo, the *Design* bullet is this one instead (a repo 
 
 ### Case 0.2 — Spec
 
-Based on everything discussed, write the spec in Markdown (use `$ARGUMENTS` as the name if given; otherwise propose one in kebab-case and confirm it) with this structure:
+Based on everything discussed, write the spec of each feature in Markdown (use `$ARGUMENTS` as the name if it is a feature name and there is only one spec; use the approved names if there are several; otherwise propose one in kebab-case and confirm it) with this structure:
 
 - **Objective**: what problem it solves, in one sentence.
 - **Scope**: including what is explicitly out of scope.
-- **Constraints**: performance, compatibility, security.
+- **Constraints**: performance, compatibility, security. If it needs another spec implemented first, say so here: `Depends on: specs/<other-feature>.md`.
 - **Acceptance criteria**: a verifiable checklist (`- [ ]`), every item checkable with a test or a concrete check. Items are ticked as they are met; a group with every box ticked is done.
 - **Relevant prior decisions**: a link to the ADR in `decisions/` if there is one.
+
+Each spec must be readable on its own: a decision that affects several specs is written in each one it affects.
 
 Take the stack and architecture already fixed in `AGENTS.md` as given; do not repeat or change them.
 
@@ -90,7 +112,8 @@ Keep it short: no re-description of what was written.
 
 1. List the **open questions** you marked for the user: it is the first thing they need to review.
 2. State which files you created and where.
-3. Case 0.1: remind them that the next step is the first feature with `/fl:define` (there will already be an `AGENTS.md`, so it will be case 0.2). If `CLAUDE.md` does not exist, suggest `ln -s AGENTS.md CLAUDE.md` so Claude Code reads the same content; do not create it yourself.
+3. Case 0.1: remind them that the next step is the first feature with `/fl:define` (there will already be an `AGENTS.md`, so it will be case 0.2). If the definition already described features, list them and say to run `/fl:define` again with the same definition. If `CLAUDE.md` does not exist, suggest `ln -s AGENTS.md CLAUDE.md` so Claude Code reads the same content; do not create it yourself.
 4. Case 0.2: the next step is "implement according to `specs/<feature>.md`", with plan mode first. Tests are derived from the acceptance criteria (the `test-writer` subagent, if available, exists for that).
    - **Shared spec**: each repo is implemented in **its own session**, opened in that repo. Give the user the exact first prompt for every repo involved, for example: "Implement according to `../AcmeProductContracts/specs/<feature>.md`, Backend section only". Sessions do not command each other, and this session works only on this repo's group: do not edit the other repos. The feature is done when every platform group is complete, not when one is. If the other repo's work has to come first, say so.
+   - **Several specs**: give the implementation order and start with the first; each spec gets its own plan and its own `feature/<name>` branch. List the features of the split that have no spec yet, with what was already decided for them: it is written nowhere else.
 5. **Do not commit.** The files are left for the user to review.

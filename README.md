@@ -25,7 +25,7 @@ AI assistants fail in predictable ways: they start coding from a vague sentence,
 **Install it if you want:**
 
 - **A repo set up in one command.** `/fl:init` adds the working rules to the `AGENTS.md` you already have (or creates one from the code it finds), points `CLAUDE.md` at it, puts the repo on git flow and checks that the commit gate's tools are installed. Safe to re-run, and it never overwrites what you wrote.
-- **A written definition before any code.** `/fl:define` turns a conversation into `AGENTS.md`, a decision record or a feature spec with checkable acceptance criteria. Anything undecided is marked as an *open question*, never assumed.
+- **A written definition before any code.** `/fl:define` turns a conversation into `AGENTS.md`, a decision record or a feature spec with checkable acceptance criteria. A broad definition is split into one spec per feature, and each open question comes with a recommendation. Anything left undecided is marked as an *open question*, never assumed.
 - **Bugs fixed with proof.** `/fl:fix` finds the root cause first, writes a test that fails for the bug's reason, then makes the minimal fix.
 - **Your stack's conventions applied while the code is written.** Skills for Swift 6 concurrency, SwiftUI, SwiftData, Core Web Vitals, WCAG, API contracts and more, each with a *Must never assume* part that stops the model from using a default that is wrong for your project.
 - **A review before you look.** Audit subagents (OWASP, accessibility, performance, memory, contract compliance) and a `code-reviewer` that checks the diff against the spec, criterion by criterion.
@@ -118,11 +118,11 @@ You do not need Forgeloom installed to think. You need it when you move to codin
 |---|---|---|---|
 | A product with several platforms (app + backend + website), from scratch | [`prompts/chat-to-source-spec.md`](prompts/chat-to-source-spec.md) | as the **first** message of a new chat | `source-spec.md` |
 | A single project from scratch | [`prompts/chat-to-charter.md`](prompts/chat-to-charter.md) | at the **end** of your conversation | `AGENTS.md` and `decisions/0001-foundation.md` |
-| A feature on an existing project | [`prompts/chat-to-spec.md`](prompts/chat-to-spec.md) | at the **end** | `specs/<feature>.md` |
+| One or more features on an existing project | [`prompts/chat-to-spec.md`](prompts/chat-to-spec.md) | at the **end** | `specs/<feature>.md`, one per feature |
 | A bug | [`prompts/chat-to-bug.md`](prompts/chat-to-bug.md) | at the **end** | `bugs/<id>.md` |
 | A definition that already exists as one big file | [`prompts/import-spec.md`](prompts/import-spec.md) | with the file attached | see "Split an existing spec" below |
 
-Most prompts are *closing* prompts: you talk first, then paste them and they summarize what was decided. The exception is `chat-to-source-spec.md`, an *opening* prompt that interviews you in stages, because a closing prompt cannot ask about what nobody mentioned. The last sentence of every prompt is the one that matters: it stops the model from filling gaps with assumptions you never made.
+Most prompts are *closing* prompts: you talk first, then paste them and they summarize what was decided (`chat-to-spec.md` first settles the open questions and the acceptance criteria with you). The exception is `chat-to-source-spec.md`, an *opening* prompt that interviews you in stages, because a closing prompt cannot ask about what nobody mentioned. The last sentence of every prompt is the one that matters: it stops the model from filling gaps with assumptions you never made.
 
 **Step 2. Review the open questions first.** Whatever the chat did not settle comes out as `Open question: ...`. Answer them (or leave them open on purpose) before going further.
 
@@ -158,6 +158,7 @@ Install the plugins first ([Install](#install)), then open Claude Code **in the 
 | Existing repo with code, first time | `/fl:init` | The working rules in `AGENTS.md` (created from the code if missing), `CLAUDE.md`, `develop` | Review the open questions, then define a feature |
 | Empty repo, new project | `/fl:define my-project` | `AGENTS.md` + `decisions/0001-foundation.md` | Review open questions, then define the first feature |
 | Repo with `AGENTS.md`, new feature | `/fl:define feature-name` | `specs/feature-name.md` | Plan mode: `Implement according to specs/feature-name.md` |
+| Repo with `AGENTS.md`, a broad definition with several features | `/fl:define docs/definition.md`, or describe it in the chat | One `specs/<feature>.md` per feature, after you approve the split | Implement them in the order it gives, one plan per spec |
 | A bug | `/fl:fix "symptom"` or `/fl:fix bugs/123.md` | Root cause, red test, minimal fix | Review, commit with the test |
 | Building or restyling a SwiftUI screen | ask for the screen (see below) | Brief, mockups, code, screenshots | Choose a mockup, review the screenshots |
 | Building or restyling a web page | ask for the page | Concept, 2-3 animated mockups, code | Choose a mockup, review the page |
@@ -205,6 +206,8 @@ Both end up in a repo that follows the [working rules](#working-rules). Anything
 #### A feature on an existing project
 
 1. **Define.** `/fl:define feature-name` detects the existing `AGENTS.md`, grounds its questions in the real code, and writes `specs/feature-name.md`: Objective, Scope (including what is explicitly out), Constraints, Acceptance criteria (a verifiable checklist) and Relevant prior decisions. If the feature needs more than one repo, the spec goes in the contracts repo instead: see [Multi-repo projects](#multi-repo-projects).
+   - **Every open question comes with a recommendation** and its alternatives, and the acceptance criteria are proposed for you to correct or approve. Nothing is decided until you accept it; what you leave open is written as an open question.
+   - **A definition with several features becomes several specs.** Describe it in the chat or pass a file (`/fl:define docs/definition.md`). It shows the split first (names, order, dependencies, anything that fits nowhere) and waits for your OK, then defines and writes one spec at a time. For an all-in-one document whose text must be kept word for word across repos, use [`/fl:import`](#split-an-existing-all-in-one-spec).
 2. **Plan before code.** Start with `Implement according to specs/feature-name.md` in plan mode. Review the plan and approve or correct it. Do not open with "I want to do X".
 3. **Implement.** Skills of your stack plugin (for example `ios-swift:modern-swiftui`) inform the code as it is written. For critical logic, write the tests first; for the rest, the `test-writer` subagent turns each acceptance criterion into a test.
 4. **Check.** The commit gate blocks a `git commit` that adds a secret or a vulnerable dependency; the `code-reviewer` subagent reviews the diff against the spec and your conventions; then the audit subagent of your stack when relevant (`security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp`, ...).
@@ -289,7 +292,7 @@ If the source came from the `chat-to-source-spec.md` interview, `/fl:import` run
 | Get the stack knowledge | `claude plugin install <stack>@forgeloom` | `./install.sh <stack> <project>`; Codex reads `AGENTS.md` natively | `./install.sh <stack> <project>`; Cursor reads `AGENTS.md` natively |
 | Set an existing repo up (working rules, `CLAUDE.md`, git flow) | `/fl:init` | paste `prompts/init-repo.md` | paste `prompts/init-repo.md` |
 | New-project charter | `/fl:define` | paste `prompts/chat-to-charter.md` | paste `prompts/chat-to-charter.md` |
-| Feature spec | `/fl:define feature-name` | paste `prompts/chat-to-spec.md` | paste `prompts/chat-to-spec.md` |
+| Feature spec, or several from one definition | `/fl:define feature-name` or `/fl:define definition.md` | paste `prompts/chat-to-spec.md` | paste `prompts/chat-to-spec.md` |
 | Bug | `/fl:fix "..."` | paste `prompts/chat-to-bug.md`, then ask for root cause before any fix, a red test, then a minimal fix | same as Codex |
 | Define a new product as an import-ready source spec | paste `prompts/chat-to-source-spec.md` as the first message of a chat, then `source-check.sh` | same as Claude Code | same as Claude Code |
 | Split an existing all-in-one spec (creates the repos) | `/fl:import <source.md>` | paste `prompts/import-spec.md`, then run `plugins/fl/scripts/import-check.sh` yourself | same as Codex |
