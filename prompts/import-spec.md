@@ -50,3 +50,9 @@ These apply to every project, whatever the stack.
 - **Tests.** Test behaviour, not lines: a few tests on the main path plus the one edge case that would really hurt (auth, money, data loss, the bug being fixed). Extend an existing test before adding a new file; do not test framework behaviour, constants or getters. Run only the tests for what you touched, unless the user or CI asks for the full suite.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
 ```
+
+In a backend repo, the *Design* bullet is this one instead (a repo that also holds the UI keeps the one above):
+
+```markdown
+- **Design.** This repo writes no UI: no pages, screens or styles, admin panels included. That work belongs to the web or app repo and its own session. If a feature needs a UI, follow *Cross-repo work*: describe it in the shared spec under that platform's group, and build here only the API it needs. If the project has no repo for that UI, ask where it goes; never add it here.
+```
