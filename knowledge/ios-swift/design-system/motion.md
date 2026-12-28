@@ -9,7 +9,8 @@ Part of `professional-apple-ui`. The tokens and modifiers named here are in `ass
 | What happens | Motion | How |
 | --- | --- | --- |
 | Finger or pointer down | `Motion.press`, spring | `CapsuleButtonStyle`, `.buttonStyle(.pressableCard)` |
-| Status, color or label changes in place | `Motion.state`, ease in and out | `.animation(Motion.state, value:)`; symbols with `.contentTransition(.symbolEffect(.replace))` |
+| Status or color changes in place | `Motion.state`, ease in and out | `.animation(Motion.state, value:)`; symbols with `.contentTransition(.symbolEffect(.replace))` |
+| A phrase becomes another one (a button after its action) | old out, then new in | inside a `ZStack`: `Text(phrase).id(phrase).transition(.swap)`, with `.animation(Motion.state, value: phrase)` outside. A plain cross-fade or `.interpolate` prints one phrase over the other |
 | A number changes | `Motion.move`, spring | `.contentTransition(.numericText(value:))` with `.monospacedDigit()` |
 | Something is added, removed, reordered or expanded | `Motion.move`, spring | `withAnimation(Motion.move)` around the state change, plus a `.transition` (`.blurReplace`, or `.move(edge:).combined(with: .opacity)`) |
 | A screen opens | `Motion.enter`, staggered | `.entrance(0)`, `.entrance(1)`… on the blocks visible at launch |
@@ -17,7 +18,8 @@ Part of `professional-apple-ui`. The tokens and modifiers named here are in `ass
 | Something good finishes | keyframes | `.celebrate(trigger:)` on an icon or badge, never on a card (it would run over its neighbors), with `.sensoryFeedback(.success, trigger:)` |
 | Input is rejected | keyframes | `.shake(trigger:)` on the field, next to the message that says why |
 | Item to its detail | zoom | iOS 18: `.matchedTransitionSource(id:in:)` and `.navigationTransition(.zoom(sourceID:in:))`; inside one screen, `matchedGeometryEffect` |
-| Loading to content | cross-fade | `.redacted(reason: .placeholder)` in the final layout, then `.transition(.opacity)`; the layout doesn't jump |
+| Loading to content | old out, then new in | `.redacted(reason: .placeholder)` in the final layout, then `.transition(.swap)` on both, without `.entrance()` on the block that replaces the placeholder; the layout doesn't jump |
+| The app launches (iOS) | none: the first frame is already the app's | launch screen in the `canvas` color ([project-setup.md](project-setup.md)) |
 | Pointer over a tappable card | `Motion.move`, spring | `.hoverLift()` (macOS, iPad) |
 
 Springs for whatever the user touches or whatever moves; ease for fades and color; keyframes only for a short sequence with several beats, once, after an event. The bounce comes from the style (`AppTheme.bounce`: crisp corners 0, soft 0.15, rounder 0.28), so a pro tool and a gift app don't move alike.
@@ -48,4 +50,4 @@ The bundled modifiers read `accessibilityReduceMotion` and keep only the fade. A
 
 ## Checking it
 
-A screenshot doesn't show motion. Run the app and exercise each transition you touched, in both directions and with quick repeated taps (it must reverse, not queue up), then again with Reduce Motion on. On a simulator, record it with `xcrun simctl io booted recordVideo motion.mov` and offer the clip to the user. Say what you watched and what you could not.
+A screenshot doesn't show motion. Run the app and exercise each transition you touched, in both directions and with quick repeated taps (it must reverse, not queue up), then again with Reduce Motion on. On a simulator, record it with `xcrun simctl io booted recordVideo motion.mov` look at its frames (`ffmpeg -i motion.mov -vf "fps=20,scale=200:-1,tile=9x5" -frames:v 1 frames.png` if FFmpeg is installed) for overlapping texts, flashes and jumps, and offer the clip to the user. Say what you watched and what you could not.

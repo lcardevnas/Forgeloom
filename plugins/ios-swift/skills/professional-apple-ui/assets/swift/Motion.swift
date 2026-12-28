@@ -18,6 +18,17 @@ nonisolated enum Motion {
     static let stagger = 0.05
 }
 
+extension AnyTransition {
+    /// One thing takes another's place (a phrase, a placeholder): the old one leaves before the new
+    /// one shows, so the two are never read on top of each other. Fades only, fine with Reduce Motion.
+    static var swap: AnyTransition {
+        .asymmetric(
+            insertion: .opacity.animation(.easeOut(duration: 0.2).delay(0.1)),
+            removal: .opacity.animation(.easeIn(duration: 0.1))
+        )
+    }
+}
+
 extension View {
     /// Content arrives when the screen opens: `.entrance(0)` on the first block, `1` on the next…
     /// For the few blocks visible at launch; long lists use `scrollReveal()`.
