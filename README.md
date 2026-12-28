@@ -422,6 +422,7 @@ forgeloom/
 ├── prompts/                          # prompts for chat: closing prompts, plus the opening chat-to-source-spec
 ├── templates/                        # adr.md, pattern.md, import-map.md
 ├── adapters/                         # cursor/, codex/
+├── tests/                            # run.sh: offline tests of the scripts and of the repo's coherence
 └── install.sh                        # generic installer
 ```
 
