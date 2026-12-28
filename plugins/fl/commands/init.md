@@ -68,7 +68,7 @@ Show the whole file and wait for the OK. It must stay under 200 lines. Mark ever
 ### 2b — Add or upgrade the Working rules in an existing `AGENTS.md`
 
 1. If there is no `## Working rules` heading, append the whole section at the end of the file.
-2. If there is one, compare it **bullet by bold name** with the canonical section below:
+2. If there is one, compare it **bullet by bold name** with the canonical section below (in a backend repo, with its own *Design* bullet):
    - A bullet that is missing → add it in canonical position.
    - A bullet that exists but differs → show the old and new text side by side and ask; it is probably an older Forgeloom version, but it may be the user's own wording.
    - A bullet that is not canonical → leave it alone.
@@ -100,6 +100,12 @@ These apply to every project, whatever the stack.
 - **Code.** Before adding a file, abstraction, config option or dependency, state in one line the simplest version that works without it and why that is not enough; if you cannot, build the simple version. Stay inside the task: no drive-by refactors, renames or reformatting. Remove what you replace: no dead or commented-out code, unused imports or `_old` copies. No defensive code for cases the caller cannot trigger; validate at system boundaries. Comments only for the non-obvious why, never to restate the code. Scratch work goes outside the repo.
 - **Tests.** Test behaviour, not lines: a few tests on the main path plus the one edge case that would really hurt (auth, money, data loss, the bug being fixed). Extend an existing test before adding a new file; do not test framework behaviour, constants or getters. Run only the tests for what you touched, unless the user or CI asks for the full suite.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
+```
+
+In a backend repo, the *Design* bullet is this one instead (a repo that also holds the UI keeps the one above):
+
+```markdown
+- **Design.** This repo writes no UI: no pages, screens or styles, admin panels included. That work belongs to the web or app repo and its own session. If a feature needs a UI, follow *Cross-repo work*: describe it in the shared spec under that platform's group, and build here only the API it needs. If the project has no repo for that UI, ask where it goes; never add it here.
 ```
 
 ## Step 3 — Git flow (local only)
