@@ -112,17 +112,30 @@ Base unit **4px** (convention: tight, data-dense layouts; also Tailwind's spacin
 | Item | Value | Source |
 |---|---|---|
 | Style | Fast and precise | spec |
-| Duration | 150ms | spec |
-| Curve | `ease` | spec |
+| Duration | 150ms for controls, 300ms for movement, 450ms for sections arriving | spec + convention |
+| Curve | `ease` on controls; ease out on arrivals | spec + convention |
 | Bounce | None | spec |
-| Reduced motion | Remove transforms, keep instant state changes | `prefers-reduced-motion` |
+| Reduced motion | Remove transforms, keep the color and opacity fades | `prefers-reduced-motion` |
 
 ```css
 :root {
-  --motion-duration: 150ms;
-  --motion-easing: ease;
+  --ease-spring: var(--ease-out);   /* no bounce */
+  --dur-state: 150ms;
+  --dur-move: 300ms;
+  --dur-enter: 450ms;
+  --stagger: 50ms;
+  --reveal-distance: 16px;
+  --lift: -2px;
 }
 ```
+
+## Depth and signature
+
+All values are **convention**. The hero ideas are starting points: adapt one to the project's subject, or find a better one ([../craft.md](../craft.md)). How the tokens are used: [../motion.md](../motion.md).
+
+- **Depth**: precision. Stacked panels with a hairline and a soft shadow tinted with the background's navy, a grid or axis lines at low opacity, and one large figure as the visual anchor.
+- **Hero ideas**: a chart with real or clearly labeled sample data that draws itself and can be explored; a figure that settles into place with `tabular-nums`; an account statement or report unfolding in planes.
+- **While scrolling**: charts that draw once on arrival (`data-mount`), tables that stay still, and no movement on prices or balances beyond a short color change.
 
 ## General rules that apply (inherited from `professional-web-design`)
 

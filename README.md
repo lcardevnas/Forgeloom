@@ -25,12 +25,13 @@ AI assistants fail in predictable ways: they start coding from a vague sentence,
 **Install it if you want:**
 
 - **A repo set up in one command.** `/fl:init` adds the working rules to the `AGENTS.md` you already have (or creates one from the code it finds), points `CLAUDE.md` at it, puts the repo on git flow and checks that the commit gate's tools are installed. Safe to re-run, and it never overwrites what you wrote.
-- **A written definition before any code.** `/fl:define` turns a conversation into `AGENTS.md`, a decision record or a feature spec with checkable acceptance criteria. Anything undecided is marked as an *open question*, never assumed.
+- **A written definition before any code.** `/fl:define` turns a conversation into `AGENTS.md`, a decision record or a feature spec with checkable acceptance criteria. A broad definition is split into one spec per feature, and each open question comes with a recommendation. Anything left undecided is marked as an *open question*, never assumed.
 - **Bugs fixed with proof.** `/fl:fix` finds the root cause first, writes a test that fails for the bug's reason, then makes the minimal fix.
 - **Your stack's conventions applied while the code is written.** Skills for Swift 6 concurrency, SwiftUI, SwiftData, Core Web Vitals, WCAG, API contracts and more, each with a *Must never assume* part that stops the model from using a default that is wrong for your project.
 - **A review before you look.** Audit subagents (OWASP, accessibility, performance, memory, contract compliance) and a `code-reviewer` that checks the diff against the spec, criterion by criterion.
+- **A security audit of what is deployed.** `production-security-audit` tests the live site, API or shipped app, not only its code, and answers GO, NO-GO or INCOMPLETE with evidence.
 - **A commit gate.** A hook blocks a commit that adds a secret or a dependency with a known vulnerability (checked against [OSV.dev](https://osv.dev)).
-- **A polished Apple UI.** `professional-apple-ui` gives macOS and iOS apps one of ten native-feeling styles, an approved HTML mockup per screen and a screenshot tour looked at in light and dark.
+- **Interfaces that look designed, on Apple and on the web.** Even if you give no design directives, you choose between 2-3 animated mockups drawn from what your product is about, with typography, depth, spring and keyframe motion, and one element people remember. Apple apps come in one of ten native-feeling styles and are looked at in light and dark; web pages load and come alive as people scroll.
 - **Lessons that compound.** `/fl:promote` turns what a project taught you into a pattern every later project of that stack inherits.
 - **A way in from a chat.** Define a product in any chat with the prompts in `prompts/`, or split an existing all-in-one spec into one repo per platform with `/fl:import`, with a check that no text was lost.
 
@@ -73,7 +74,7 @@ claude plugin install ios-swift@forgeloom --scope project   # or: web, backend
 | Plugin | Gives you |
 |---|---|
 | `fl` | The commands `/fl:init`, `/fl:define`, `/fl:fix`, `/fl:promote`, `/fl:import` and the scripts that check a source spec and verify an import. Independent of the stack, so the command names never change with the stack you install. |
-| `ios-swift` | (installs `fl` too) 8 skills (with 10 UI styles), 4 audit subagents, 3 shared subagents, the commit gate. |
+| `ios-swift` | (installs `fl` too) 9 skills (with 10 UI styles), 4 audit subagents, 3 shared subagents, the commit gate. |
 | `web` | (installs `fl` too) 4 skills (with 4 design themes), 4 audit subagents, 3 shared subagents, the commit gate. |
 | `backend` | (installs `fl` too) 4 skills, 2 audit subagents, 3 shared subagents, the commit gate. |
 
@@ -117,11 +118,11 @@ You do not need Forgeloom installed to think. You need it when you move to codin
 |---|---|---|---|
 | A product with several platforms (app + backend + website), from scratch | [`prompts/chat-to-source-spec.md`](prompts/chat-to-source-spec.md) | as the **first** message of a new chat | `source-spec.md` |
 | A single project from scratch | [`prompts/chat-to-charter.md`](prompts/chat-to-charter.md) | at the **end** of your conversation | `AGENTS.md` and `decisions/0001-foundation.md` |
-| A feature on an existing project | [`prompts/chat-to-spec.md`](prompts/chat-to-spec.md) | at the **end** | `specs/<feature>.md` |
+| One or more features on an existing project | [`prompts/chat-to-spec.md`](prompts/chat-to-spec.md) | at the **end** | `specs/<feature>.md`, one per feature |
 | A bug | [`prompts/chat-to-bug.md`](prompts/chat-to-bug.md) | at the **end** | `bugs/<id>.md` |
 | A definition that already exists as one big file | [`prompts/import-spec.md`](prompts/import-spec.md) | with the file attached | see "Split an existing spec" below |
 
-Most prompts are *closing* prompts: you talk first, then paste them and they summarize what was decided. The exception is `chat-to-source-spec.md`, an *opening* prompt that interviews you in stages, because a closing prompt cannot ask about what nobody mentioned. The last sentence of every prompt is the one that matters: it stops the model from filling gaps with assumptions you never made.
+Most prompts are *closing* prompts: you talk first, then paste them and they summarize what was decided (`chat-to-spec.md` first settles the open questions and the acceptance criteria with you). The exception is `chat-to-source-spec.md`, an *opening* prompt that interviews you in stages, because a closing prompt cannot ask about what nobody mentioned. The last sentence of every prompt is the one that matters: it stops the model from filling gaps with assumptions you never made.
 
 **Step 2. Review the open questions first.** Whatever the chat did not settle comes out as `Open question: ...`. Answer them (or leave them open on purpose) before going further.
 
@@ -157,8 +158,10 @@ Install the plugins first ([Install](#install)), then open Claude Code **in the 
 | Existing repo with code, first time | `/fl:init` | The working rules in `AGENTS.md` (created from the code if missing), `CLAUDE.md`, `develop` | Review the open questions, then define a feature |
 | Empty repo, new project | `/fl:define my-project` | `AGENTS.md` + `decisions/0001-foundation.md` | Review open questions, then define the first feature |
 | Repo with `AGENTS.md`, new feature | `/fl:define feature-name` | `specs/feature-name.md` | Plan mode: `Implement according to specs/feature-name.md` |
+| Repo with `AGENTS.md`, a broad definition with several features | `/fl:define docs/definition.md`, or describe it in the chat | One `specs/<feature>.md` per feature, after you approve the split | Implement them in the order it gives, one plan per spec |
 | A bug | `/fl:fix "symptom"` or `/fl:fix bugs/123.md` | Root cause, red test, minimal fix | Review, commit with the test |
-| Building or restyling a SwiftUI screen | ask for the screen (see below) | Brief, mockup, code, screenshots | Approve the mockup, review the screenshots |
+| Building or restyling a SwiftUI screen | ask for the screen (see below) | Brief, mockups, code, screenshots | Choose a mockup, review the screenshots |
+| Building or restyling a web page | ask for the page | Concept, 2-3 animated mockups, code | Choose a mockup, review the page |
 | A big all-in-one spec file | `/fl:import source-spec.md` in the umbrella folder | One repo per platform | Review the map and open questions |
 | A lesson that generalizes | `/fl:promote` | A staged pattern file | You make the commit |
 
@@ -203,6 +206,8 @@ Both end up in a repo that follows the [working rules](#working-rules). Anything
 #### A feature on an existing project
 
 1. **Define.** `/fl:define feature-name` detects the existing `AGENTS.md`, grounds its questions in the real code, and writes `specs/feature-name.md`: Objective, Scope (including what is explicitly out), Constraints, Acceptance criteria (a verifiable checklist) and Relevant prior decisions. If the feature needs more than one repo, the spec goes in the contracts repo instead: see [Multi-repo projects](#multi-repo-projects).
+   - **Every open question comes with a recommendation** and its alternatives, and the acceptance criteria are proposed for you to correct or approve. Nothing is decided until you accept it; what you leave open is written as an open question.
+   - **A definition with several features becomes several specs.** Describe it in the chat or pass a file (`/fl:define docs/definition.md`). It shows the split first (names, order, dependencies, anything that fits nowhere) and waits for your OK, then defines and writes one spec at a time. For an all-in-one document whose text must be kept word for word across repos, use [`/fl:import`](#split-an-existing-all-in-one-spec).
 2. **Plan before code.** Start with `Implement according to specs/feature-name.md` in plan mode. Review the plan and approve or correct it. Do not open with "I want to do X".
 3. **Implement.** Skills of your stack plugin (for example `ios-swift:modern-swiftui`) inform the code as it is written. For critical logic, write the tests first; for the rest, the `test-writer` subagent turns each acceptance criterion into a test.
 4. **Check.** The commit gate blocks a `git commit` that adds a secret or a vulnerable dependency; the `code-reviewer` subagent reviews the diff against the spec and your conventions; then the audit subagent of your stack when relevant (`security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp`, ...).
@@ -225,16 +230,30 @@ or point it at a written report: `/fl:fix bugs/123.md`. In order:
 5. **Verification**: the test turns green, the suite and lint pass, `code-reviewer` runs on the diff.
 6. **Commit with the regression test** (you make the commit). A repeatable pattern suggests `/fl:promote`.
 
+#### Before and after going live
+
+The OWASP subagents read the code of a change. `production-security-audit` checks what is really deployed: exposed files, TLS and headers, secrets in the public bundles or in the shipped app, access between two real accounts, infrastructure, backups and alerts. Run it twice:
+
+1. **Before the launch, on a staging that matches production, in active mode.** This is the thorough pass: it signs in with your test accounts and sends harmless payloads.
+
+   ```text
+   Use the production-security-audit subagent on https://staging.acme.com and https://api.staging.acme.com. I own both and authorize the audit. Mode: active. Test accounts: tokens in $USER_A_TOKEN, $USER_B_TOKEN and $ADMIN_TOKEN.
+   ```
+
+2. **After deploying, on production, in passive mode** (the default): only what a normal visitor would request. Repeat it after each significant deploy.
+
+It returns findings with evidence, a table of 14 areas and a verdict: **NO-GO** (an open critical or high finding), **INCOMPLETE** (something could not be checked, and it says what is missing) or **GO**. Without your authorization in the prompt it sends no request. For an Apple app, also give it the path of the `.ipa`, `.app` or `.xcarchive` you distribute. With several repos, run it once, from the repo of the main target, listing every host.
+
 #### A SwiftUI screen (iOS/macOS)
 
 With the `ios-swift` plugin, any request to create or change a screen follows `professional-apple-ui`; you do not need to name it. For a new screen:
 
-1. **Pick the look, once per project.** If `AGENTS.md` does not say `UI style: <id>`, Claude first looks for a design your app already has and keeps it. If there is none, it opens the style gallery (10 styles, light and dark side by side), recommends one and waits for your pick (the plain system look is also an option); no file is written before you answer. You can also describe your own: it builds a full, AA-checked token set from a brand color. The choice is saved in `docs/ui-style.json` and `AGENTS.md`, and `Theme.swift` is generated from it.
-2. **Design brief**, in the chat: who uses the screen, the one primary action, the hierarchy and an ASCII wireframe.
-3. **HTML mockup, approved by you.** Saved in `docs/ui-references/mockups/`, shown in light and dark. Nothing is written in SwiftUI until you say OK. It is skipped when the change keeps the screen's layout and flow, and then Claude tells you it skipped it and why.
-4. **Build and look.** It builds with native controls and your theme tokens, runs a screenshot tour of only the touched sections in light and dark, and goes through a review checklist against the screenshots.
+1. **Pick the look, once per project.** If `AGENTS.md` does not say `UI style: <id>`, Claude first looks for a design your app already has and keeps it. If there is none, it opens the style gallery (10 styles, light and dark side by side) and mocks up your app's main screen in 2-3 of them, recommends one and waits for your pick (the plain system look is also an option); nothing but the mockups is written before you answer. You can also describe your own: it builds a full, AA-checked token set from a brand color. The choice is saved in `docs/ui-style.json` and `AGENTS.md`, and `Theme.swift` is generated from it.
+2. **Design brief**, in the chat: who uses the screen, the one primary action, the hierarchy, the signature moment and an ASCII wireframe.
+3. **HTML mockups, you choose.** 2-3 alternatives for a new screen, animated, saved in `docs/ui-references/mockups/` and shown in light and dark. Nothing is written in SwiftUI until you pick. It is skipped when the change keeps the screen's layout and flow, and then Claude tells you it skipped it and why.
+4. **Build and look.** It builds with native controls and your theme tokens, runs a screenshot tour of only the touched sections in light and dark, and goes through a review checklist against the screenshots. Then it runs the app and watches the transitions, which no screenshot shows.
 
-The mockup settles layout, hierarchy and wording. Native rendering (fonts, materials, toolbars, Dynamic Type) is judged by the real screenshots, and for screens that depend on a toolbar, sidebar or sheet only the content area is mocked up.
+The mockup is what you get: padding, margins, type, corners and borders use the app's own values at the platform's real sizes, only with effects SwiftUI can reproduce and fonts that are free to distribute (Apple's system faces or open licenses). Open it in Safari, because Chrome does not draw SF Rounded or New York. Only native rendering (materials, system controls, toolbars, other text sizes) is judged by the real screenshots, and for screens that depend on a toolbar, sidebar or sheet only the content area is mocked up.
 
 #### Split an existing all-in-one spec
 
@@ -273,11 +292,12 @@ If the source came from the `chat-to-source-spec.md` interview, `/fl:import` run
 | Get the stack knowledge | `claude plugin install <stack>@forgeloom` | `./install.sh <stack> <project>`; Codex reads `AGENTS.md` natively | `./install.sh <stack> <project>`; Cursor reads `AGENTS.md` natively |
 | Set an existing repo up (working rules, `CLAUDE.md`, git flow) | `/fl:init` | paste `prompts/init-repo.md` | paste `prompts/init-repo.md` |
 | New-project charter | `/fl:define` | paste `prompts/chat-to-charter.md` | paste `prompts/chat-to-charter.md` |
-| Feature spec | `/fl:define feature-name` | paste `prompts/chat-to-spec.md` | paste `prompts/chat-to-spec.md` |
+| Feature spec, or several from one definition | `/fl:define feature-name` or `/fl:define definition.md` | paste `prompts/chat-to-spec.md` | paste `prompts/chat-to-spec.md` |
 | Bug | `/fl:fix "..."` | paste `prompts/chat-to-bug.md`, then ask for root cause before any fix, a red test, then a minimal fix | same as Codex |
 | Define a new product as an import-ready source spec | paste `prompts/chat-to-source-spec.md` as the first message of a chat, then `source-check.sh` | same as Claude Code | same as Claude Code |
 | Split an existing all-in-one spec (creates the repos) | `/fl:import <source.md>` | paste `prompts/import-spec.md`, then run `plugins/fl/scripts/import-check.sh` yourself | same as Codex |
 | Reviewer / test-writer | subagents (`code-reviewer`, `test-writer`) | a second session: "review this diff against `specs/<feature>.md` and the checklists in `AGENTS.md`" | same as Codex |
+| Audit of the deployed product | `production-security-audit` subagent | a separate session: paste the body of `common/agents/production-security-audit.md`, then the targets, authorization and mode | same as Codex |
 | Commit gate | plugin hook | `git` pre-commit hook (below) | `git` pre-commit hook (below) |
 | Promote a lesson | `/fl:promote` | write `knowledge/<stack>/patterns/<slug>.md` by hand from `templates/pattern.md`, commit | same as Codex |
 
@@ -330,7 +350,7 @@ Every repo uses **git flow** from its first commit: `develop` is created at `git
 
 ## Working rules
 
-Seven rules apply to every project, whatever the stack. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
+Ten rules apply to every project, whatever the stack; only *Design* has another version, for repos without UI. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
 
 | Rule | What it says |
 |---|---|
@@ -340,36 +360,40 @@ Seven rules apply to every project, whatever the stack. They are in each stack's
 | Cross-repo work | If a feature needs another repo, never edit it: create or extend the shared spec in the contracts repo with a group for that platform. |
 | Next steps | "What is next" reads the unticked acceptance criteria in this repo's specs and in its group of the contracts specs. |
 | Challenge decisions | If a decision looks wrong or a clearly better option exists, it says so once, shows the alternative and lets you decide; then it follows your choice. |
-| Design | It never chooses a look for you: it uses the design declared in `AGENTS.md` or already in the code, and if there is none it asks and waits before writing any UI file. |
+| Design | It never chooses a look for you: it uses the design declared in `AGENTS.md` or already in the code, and if there is none it asks by showing 2-3 animated mockups and waits for your pick before writing any other UI file. Mockups only show what the target platform can reproduce, with fonts that are free to distribute. Backend and contracts repos have their own version: they write no UI, admin panels included, and pass that work to the web or app repo through the shared spec. |
+| Code | Simplest version first: a new file, abstraction, option or dependency must say why the simpler one is not enough. No drive-by refactors, no dead code or speculative defensive code, comments only for the non-obvious why. |
+| Tests | Behaviour, not lines: the main path plus the one edge case that would hurt. Extends existing tests and runs only those for what changed. |
 | Final summaries | What changed and what needs your decision or review, straight to the point; no long explanations unless you ask. |
 
 These are instructions the model follows, not a hook that blocks: the commit gate checks secrets and dependencies, not the commit message.
 
 ## What each plugin gives you
 
-Every stack plugin also ships three shared subagents (`code-reviewer`, `test-writer`, `explorer`), the commit-gate hook and the `dependency-scan` skill.
+Every stack plugin also ships four shared subagents (`code-reviewer`, `test-writer`, `explorer`, `production-security-audit`), the commit-gate hook and the `dependency-scan` skill.
 
-**Skills** inform code as it is written. **Subagents** audit code already written, in an isolated pass.
+**Skills** inform code as it is written. **Subagents** audit code already written, in an isolated pass; `production-security-audit` audits the deployed product.
 
 | Stack | Skills | Audit subagents |
 |---|---|---|
-| `ios-swift` | `swift-high-standard`, `swift6-concurrency`, `modern-swiftui`, `professional-apple-ui` (10 styles), `swift-testing`, `swiftdata-persistence`, `networking-async-await`, `privacy-manifest` | `security-review-owasp-mobile`, `accessibility-review-ios`, `memory-review-ios`, `performance-review-ios` |
+| `ios-swift` | `swift-high-standard`, `swift6-concurrency`, `modern-swiftui`, `professional-apple-ui` (10 styles), `app-icon`, `swift-testing`, `swiftdata-persistence`, `networking-async-await`, `privacy-manifest` | `security-review-owasp-mobile`, `accessibility-review-ios`, `memory-review-ios`, `performance-review-ios` |
 | `web` | `professional-web-design` (4 themes), `core-web-vitals`, `technical-seo`, `web-accessibility` | `security-review-owasp-web`, `core-web-vitals-audit`, `accessibility-audit-web`, `design-system-compliance` |
 | `backend` | `api-design-contract-first`, `database-design`, `auth-patterns`, `observability-logging` | `api-security-review-owasp`, `contract-compliance-checker` |
 
 Every entry follows the same three parts — *Objective*, *Must include*, *Must never assume* — the last being the one that keeps the model from filling a gap with a default that is not valid for your project. The full definitions are in `knowledge/<stack>/AGENTS.md`.
 
-Each subagent runs on the model that fits its job: Opus 5.5 only where a false negative is expensive (security), Haiku 5.5 for mechanical checks, Sonnet 5.5 for judgment. The frontmatter pins the full model ID (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), so a new model generation does not change them until they are updated here.
+Each subagent runs on the model that fits its job: Opus 5.6 only where a false negative is expensive (security), Haiku 5.5 for mechanical checks, Sonnet 5.6 for judgment. The frontmatter pins the full model ID (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`), so a new model generation does not change them until they are updated here.
 
 | Model | Subagents |
 |---|---|
-| Opus 5.5 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp` |
-| Sonnet 5.5 | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
+| Opus 5.6 (`high`) | `security-review-owasp-mobile`, `security-review-owasp-web`, `api-security-review-owasp`, `production-security-audit` |
+| Sonnet 5.6 | `code-reviewer` (high), `test-writer` (medium), `accessibility-review-ios` (medium), `memory-review-ios` (medium), `performance-review-ios` (medium), `core-web-vitals-audit` (low), `accessibility-audit-web` (medium) |
 | Haiku 5.5 | `explorer` (medium), `design-system-compliance` (low), `contract-compliance-checker` (low), `dependency-scan` (low, a skill) |
 
-**Web design themes.** `professional-web-design` applies one design across the whole site and never chooses it for you. It uses the `Design theme:` line of your `AGENTS.md`, or the design already in your code; if nothing is defined, it asks before writing any file. You can pick one of four themes (minimalist editorial, dark tech / SaaS, warm artisanal, corporate fintech), bring your own (`Design theme: custom, <path>`) or go unstyled. Palette, typography and motion for each are in `knowledge/web/design-system/themes/`. The `design-system-compliance` subagent checks that new code uses the declared design's tokens, custom ones included.
+**Web design themes.** `professional-web-design` applies one design across the whole site and never chooses it for you. It uses the `Design theme:` line of your `AGENTS.md`, or the design already in your code; if nothing is defined, it makes 2-3 animated mockups of your real page, each with a different idea taken from your subject, and waits for your pick before writing anything else. They can start from one of four themes (minimalist editorial, dark tech / SaaS, warm artisanal, corporate fintech) or from a palette of their own; you can also bring your design (`Design theme: custom, <path>`) or go unstyled. Fonts are chosen for the subject too, always with an open license, and a `Fonts:` line in `AGENTS.md` overrides the theme's. The bar is in `knowledge/web/design-system/`: `craft.md` (concept, hero, composition, checklist), `typography.md`, `motion.md` and one file per theme with palette, depth and hero ideas. The skill brings a small motion kit with no dependencies (`motion.css`, `motion.js`): springs, keyframes, reveals on scroll, modules and videos that load when they are near, and page transitions, all with a reduced-motion version. When a hero deserves a film (water, light, 3D, footage), it suggests rendering one with [HyperFrames](https://github.com/heygen-com/hyperframes) and FFmpeg, explains what that adds, and installs nothing without your OK. The `design-system-compliance` subagent checks that new code uses the declared design's tokens, custom ones included.
 
-**Apple UI styles.** `professional-apple-ui` gives macOS and iOS apps one soft, card-based look on a native shell, from one of ten styles (Mint Studio, Sky Harbor, Lavender Loft, Peach Bakery, Sage Garden, Butter Sun, Blush Petal, Aqua Pool, Terracotta Clay, Indigo Ink) or a custom one built from a brand color. An app that already has its own design keeps it; otherwise the user picks the style in a gallery that shows each one in light and dark. The style is recorded once per project, and `Theme.swift` is generated from it. Every screen then goes through a design brief, an HTML mockup the user approves before any SwiftUI, and a screenshot tour reviewed in light and dark against a checklist. The skill bundles the scripts for this (style builder with a contrast check, theme generator, mockup starter) and templates for shared components, appearance, localization and the screenshot tour. Tokens, measured contrast and the platform rules are in `knowledge/ios-swift/design-system/`.
+**Apple UI styles.** `professional-apple-ui` gives macOS and iOS apps one soft, card-based look on a native shell, from one of ten styles (Mint Studio, Sky Harbor, Lavender Loft, Peach Bakery, Sage Garden, Butter Sun, Blush Petal, Aqua Pool, Terracotta Clay, Indigo Ink) or a custom one built from a brand color. An app that already has its own design keeps it; otherwise the user picks the style in a gallery that shows each one in light and dark. The style is recorded once per project, and `Theme.swift` is generated from it. Every screen then goes through a design brief, animated HTML mockups the user chooses from before any SwiftUI, and a screenshot tour reviewed in light and dark against a checklist. The skill bundles the scripts for this (style builder with a contrast check, theme generator, mockup starter) and templates for shared components, motion (springs, keyframes, reveals, with Reduce Motion), appearance, localization and the screenshot tour. How springy an app moves follows its style. Tokens, measured contrast, typography, motion and the platform rules are in `knowledge/ios-swift/design-system/`.
+
+**Apple app icons.** `app-icon` makes iOS, iPadOS and macOS icons Icon Composer files with Default, Dark and tinted appearances. Apple limits the rest: watchOS uses Icon Composer with a single appearance, and tvOS uses a layered image stack in the asset catalog, also with a single appearance.
 
 **The commit gate** (`common/hooks/`) runs before every `git commit` that Claude Code performs, and blocks it when:
 
@@ -389,10 +413,10 @@ forgeloom/
 ├── .claude-plugin/marketplace.json   # catalog: fl, ios-swift, web, backend
 ├── knowledge/                        # the agnostic core: plain Markdown
 │   ├── ios-swift/  { AGENTS.md, design-system/{styles/}, patterns/ }
-│   ├── web/        { AGENTS.md, design-system/themes/, patterns/ }
+│   ├── web/        { AGENTS.md, design-system/{themes/}, patterns/ }
 │   └── backend/    { AGENTS.md, patterns/ }
 ├── common/                           # shared across all stacks
-│   ├── agents/                       # code-reviewer, test-writer, explorer
+│   ├── agents/                       # code-reviewer, test-writer, explorer, production-security-audit
 │   ├── skills/dependency-scan/
 │   └── hooks/                        # hooks.json, pre-commit-gate.sh, secret-scan.sh, dependency-scan.sh
 ├── plugins/
@@ -401,6 +425,7 @@ forgeloom/
 ├── prompts/                          # prompts for chat: closing prompts, plus the opening chat-to-source-spec
 ├── templates/                        # adr.md, pattern.md, import-map.md
 ├── adapters/                         # cursor/, codex/
+├── tests/                            # run.sh: offline tests of the scripts and of the repo's coherence
 └── install.sh                        # generic installer
 ```
 
@@ -426,6 +451,8 @@ Behaviors that were verified against a real install and are worth knowing:
 - **The OpenAPI conversion keeps the source text but does not fill gaps.** Each operation carries its source lines verbatim in `description`; types, required fields, status codes and auth that the source never states are left empty and marked `x-open-question`. The result is a skeleton the contract review must complete, not a finished contract. The lint checks structure (valid YAML and OpenAPI, no dangling `$ref`), not style completeness: Redocly's `recommended` rules (servers, security, summaries, operationIds) would demand facts the source never states, so they are off by default; set `FL_IMPORT_LINT_CMD` for a stricter ruleset. The linter is required and is not bundled.
 - **Sessions do not talk to each other.** A session that needs work in another repo leaves it in the contracts repo (shared spec and `openapi.yaml`) and you start the other repo's session. This is deliberate: it works the same in Codex and Cursor, and no session directs another unseen.
 - **The design question needs the Working rules to be reliable.** The design skills ask before writing UI, but a skill only acts when the model loads it; in tests, Haiku 5.5 in a repo without the Working rules built a page without loading it. Run `/fl:init` so the *Design* rule is always in context, also in repos set up before that rule existed.
+- **`production-security-audit` is not a penetration test.** It goes through a fixed list with the tools already installed, and marks what it could not check as "not verified". A passive run never reaches GO, because access control and input handling need active tests. Its limits (listed hosts only, request rate, no destructive payloads) are instructions, not enforcement: keep permission prompts on, above all on production. For a product that handles money or health data, also hire a human test.
+- **Design motion has requirements.** The Apple motion template needs iOS 17 / macOS 14, and Liquid Glass and zoom transitions need newer systems (the guide gives the fallback). On the web, page transitions and scroll-linked depth only play in browsers that support them; the rest of the page works the same. HyperFrames is not bundled: it needs Node.js 22.19+, FFmpeg (`brew install ffmpeg` on macOS) and a headless Chrome that it downloads itself. Without them, heroes are made in CSS, SVG or canvas.
 - **Theme palettes are AA-checked, and the dark theme has a gradient limit.** Each theme's colors were adjusted so the listed pairs reach 4.5:1 as normal text (for example the terracotta accent on the editorial background, or the mustard accent on cream); every pair is measured in the theme file, next to the value it replaced. Text cannot sit directly over the dark theme's full violet→cyan gradient, because no single text color passes on both ends.
 
 - **Apple UI styles are AA-checked, except the reference style.** Nine of the ten styles are generated from a brand hue and pushed until every reading pair (body and secondary text, text on tints, button labels) reaches 4.5:1; `check_style.py` measures them and each style file lists the ratios. `mint-studio` keeps the values of the design it was taken from, with five pairs below AA (white on the primary button, secondary text on canvas and cards, and in dark mode text on the hero card); its file says so and shows how to make an AA copy. The screenshot tour needs a UI test target and runs `xcodebuild`, so it is only as fast as the project's build.

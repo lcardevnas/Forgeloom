@@ -6,31 +6,31 @@
   },
   "metadata": {
     "description": "Forgeloom: spec-driven workflow and reusable per-stack knowledge (iOS/Swift, web, backend) for AI-assisted development.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "fl",
       "source": "./plugins/fl",
-      "description": "Workflow commands: /fl:init (set a repo up for the workflow; safe to re-run), /fl:define (charter, spec or shared spec across repos), /fl:fix (bug with root cause and regression test), /fl:promote (promote lessons to knowledge/<stack>/patterns/), /fl:import (split an existing all-in-one spec into a multi-repo project without losing text; detects the technologies and creates one git-flow repo per technology), plus a checker for import-ready source specs. Install it once; it is independent of the stack.",
+      "description": "Workflow commands: /fl:init (set a repo up for the workflow; safe to re-run), /fl:define (charter, spec, several specs from one broad definition, or shared spec across repos), /fl:fix (bug with root cause and regression test), /fl:promote (promote lessons to knowledge/<stack>/patterns/), /fl:import (split an existing all-in-one spec into a multi-repo project without losing text; detects the technologies and creates one git-flow repo per technology), plus a checker for import-ready source specs. Install it once; it is independent of the stack.",
       "category": "workflow"
     },
     {
       "name": "ios-swift",
       "source": "./plugins/ios-swift",
-      "description": "Skills and subagents for iOS/macOS in Swift: Swift standards, Swift 6 concurrency, SwiftUI, polished Apple UI with 10 styles, Swift Testing, SwiftData, networking, privacy manifest; OWASP Mobile, accessibility, memory and performance audits.",
+      "description": "Skills and subagents for iOS/macOS in Swift: Swift standards, Swift 6 concurrency, SwiftUI, polished Apple UI with 10 styles, mockups to choose from and motion, Icon Composer app icons, Swift Testing, SwiftData, networking, privacy manifest; OWASP Mobile, accessibility, memory and performance audits; security audit of the shipped app.",
       "category": "development"
     },
     {
       "name": "web",
       "source": "./plugins/web",
-      "description": "Skills and subagents for web: professional design with 4 themes, Core Web Vitals, technical SEO, WCAG 2.2 accessibility; OWASP Top 10, Core Web Vitals, accessibility and design-system compliance audits.",
+      "description": "Skills and subagents for web: studio-grade design (mockups to choose from, typography, motion, 4 themes), Core Web Vitals, technical SEO, WCAG 2.2 accessibility; OWASP Top 10, Core Web Vitals, accessibility and design-system compliance audits; security audit of the deployed site.",
       "category": "development"
     },
     {
       "name": "backend",
       "source": "./plugins/backend",
-      "description": "Skills and subagents for backend (language-agnostic): contract-first API, database, auth, observability; OWASP API Security and OpenAPI contract compliance audits.",
+      "description": "Skills and subagents for backend (language-agnostic): contract-first API, database, auth, observability; OWASP API Security and OpenAPI contract compliance audits; security audit of the deployed API.",
       "category": "development"
     }
   ]

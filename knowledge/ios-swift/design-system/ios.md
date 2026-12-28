@@ -35,6 +35,7 @@ The model is Apple's own iPhone apps: Health, Fitness, Reminders and Photos. The
 - **Targets are at least 44×44 pt**, even when the visible glyph is smaller (`.contentShape` + padding). Keep destructive buttons away from frequent ones.
 - **The primary action is in thumb reach:** at the bottom of the content or in the bottom toolbar on long screens, or top-right in sheets.
 - **Everything a swipe or long-press does is also reachable another way,** such as a context menu, an edit mode or a detail screen. Gestures aren't discoverable.
+- **Transitions:** opening an item zooms from its cell (iOS 18), and every state change is animated. Which motion goes where: [motion.md](motion.md).
 - **Haptics** confirm meaningful outcomes (`.sensoryFeedback(.success, trigger:)` when something finishes), never every tap.
 - **Keyboard:** fields have the right `.keyboardType`, `.textContentType` and `.submitLabel`, and focus moves to the next field on return (`@FocusState`). On iPad with a keyboard, add `.keyboardShortcut` to the main commands; they show in the ⌘-hold overlay.
 - **Progress:** the same as macOS. Use determinate progress when measurable, say what is happening, and make it cancellable. Long work that continues in the background should say so.

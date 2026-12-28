@@ -1,7 +1,7 @@
 ---
 name: accessibility-review-ios
 description: Audits the accessibility of iOS/SwiftUI views against Apple's guidelines / WCAG 2.1 AA: VoiceOver labels, contrast, Dynamic Type, reading order and touch targets. Use it after writing or modifying UI.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---
@@ -19,6 +19,7 @@ Audit accessibility against Apple's guidelines / WCAG 2.1 AA as applicable to na
 - Dynamic Type without truncation or broken layout up to large sizes
 - Logical VoiceOver order, grouping where appropriate
 - Touch targets ≥44×44pt
+- Reduce Motion: every animation that travels, zooms or bounces falls back to a fade; no decorative loops
 
 ## Must never
 

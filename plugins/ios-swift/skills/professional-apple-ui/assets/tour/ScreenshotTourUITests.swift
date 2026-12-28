@@ -105,6 +105,7 @@ final class ScreenshotTourUITests: XCTestCase {
 
     @MainActor
     private func snap(_ app: XCUIApplication, _ name: String, _ appearance: String) {
+        Thread.sleep(forTimeInterval: 1.2) // let entrance animations settle, or the PNG catches them half way
         #if os(macOS)
         let shot = app.windows.firstMatch.screenshot()
         #else

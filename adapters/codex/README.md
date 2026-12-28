@@ -8,7 +8,7 @@ No conversion is needed: Codex reads `AGENTS.md` natively, and Forgeloom's stack
 
 ## How Codex loads it
 
-Codex builds an instruction chain from `AGENTS.md` files: from the Git root down to the current directory, concatenated, with files closer to your working directory taking priority. The combined size is capped (`project_doc_max_bytes`, 32 KiB by default). Forgeloom's three stack files are 4-7 KB each, so one stack fits comfortably next to your project's own `AGENTS.md`, and even all three together stay well under the cap.
+Codex builds an instruction chain from `AGENTS.md` files: from the Git root down to the current directory, concatenated, with files closer to your working directory taking priority. The combined size is capped (`project_doc_max_bytes`, 32 KiB by default). Forgeloom's stack files are between 9 and 17 KB each, so one stack fits next to your project's own `AGENTS.md`, but all three together go over the cap: install one per repo.
 
 ## What does not carry over
 
