@@ -45,7 +45,7 @@ If anything about stack, hosting or architecture was left undecided, mark it as 
 ```markdown
 ## Working rules
 
-These apply to every project, whatever the stack.
+These apply to every project, whatever the stack; only *Design* has another version, for repos without UI.
 
 - **Git flow.** Every repo uses git flow, with plain git. Right after `git init`, run `git symbolic-ref HEAD refs/heads/develop`: work starts on `develop` and the first commit is made there. `main` appears with the first release and holds released commits only, each tagged `vX.Y.Z`. After that: `feature/<name>` from `develop`, `release/X.Y.Z` for a release in flight, `hotfix/X.Y.Z` from `main` for urgent fixes; merge with `--no-ff`.
 - **Commits.** English, conventional style (`feat(scope): ...`), 2 lines at most: a subject under about 72 characters and, only if it adds something the subject cannot, one line of context. **Never** add `Co-Authored-By` or any other attribution trailer, even if a tool suggests one.
@@ -59,10 +59,10 @@ These apply to every project, whatever the stack.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
 ```
 
-In a backend repo, the *Design* bullet is this one instead (a repo that also holds the UI keeps the one above):
+In a backend or contracts repo, the *Design* bullet is this one instead (a repo that also holds the UI keeps the one above):
 
 ```markdown
-- **Design.** This repo writes no UI: no pages, screens or styles, admin panels included. That work belongs to the web or app repo and its own session. If a feature needs a UI, follow *Cross-repo work*: describe it in the shared spec under that platform's group, and build here only the API it needs. If the project has no repo for that UI, ask where it goes; never add it here.
+- **Design.** This repo writes no UI: no pages, screens or styles, admin panels included. That work belongs to the web or app repo and its own session. If a feature needs a UI, follow *Cross-repo work*: describe it in the shared spec under that platform's group, and do here only this repo's part: the API in a backend repo, the contract in a contracts repo. If the project has no repo for that UI, ask where it goes; never add it here.
 ```
 
 ### Case 0.2 — Spec

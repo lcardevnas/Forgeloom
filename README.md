@@ -347,7 +347,7 @@ Every repo uses **git flow** from its first commit: `develop` is created at `git
 
 ## Working rules
 
-Ten rules apply to every project, whatever the stack. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
+Ten rules apply to every project, whatever the stack; only *Design* has another version, for repos without UI. They are in each stack's `AGENTS.md` (so `install.sh` brings them), `/fl:define` and `/fl:import` write them into the `AGENTS.md` of every repo they create, and `/fl:init` adds or updates them in a repo that already exists.
 
 | Rule | What it says |
 |---|---|
@@ -357,7 +357,7 @@ Ten rules apply to every project, whatever the stack. They are in each stack's `
 | Cross-repo work | If a feature needs another repo, never edit it: create or extend the shared spec in the contracts repo with a group for that platform. |
 | Next steps | "What is next" reads the unticked acceptance criteria in this repo's specs and in its group of the contracts specs. |
 | Challenge decisions | If a decision looks wrong or a clearly better option exists, it says so once, shows the alternative and lets you decide; then it follows your choice. |
-| Design | It never chooses a look for you: it uses the design declared in `AGENTS.md` or already in the code, and if there is none it asks by showing 2-3 animated mockups and waits for your pick before writing any other UI file. Mockups only show what the target platform can reproduce, with fonts that are free to distribute. A backend repo has its own version: it writes no UI, admin panels included, and passes that work to the web or app repo through the shared spec. |
+| Design | It never chooses a look for you: it uses the design declared in `AGENTS.md` or already in the code, and if there is none it asks by showing 2-3 animated mockups and waits for your pick before writing any other UI file. Mockups only show what the target platform can reproduce, with fonts that are free to distribute. Backend and contracts repos have their own version: they write no UI, admin panels included, and pass that work to the web or app repo through the shared spec. |
 | Code | Simplest version first: a new file, abstraction, option or dependency must say why the simpler one is not enough. No drive-by refactors, no dead code or speculative defensive code, comments only for the non-obvious why. |
 | Tests | Behaviour, not lines: the main path plus the one edge case that would hurt. Extends existing tests and runs only those for what changed. |
 | Final summaries | What changed and what needs your decision or review, straight to the point; no long explanations unless you ask. |
