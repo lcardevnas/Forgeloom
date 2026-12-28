@@ -1,0 +1,67 @@
+/* Motion kit from Forgeloom's professional-web-design skill. Copy it into the project and
+   load it before the theme's tokens, which override these values.
+   Hidden-then-revealed states are only ever added by motion.js, so without it nothing is hidden. */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);      /* arrivals */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);   /* moves and morphs */
+  --ease-spring: linear(0,0.058,0.186,0.339,0.488,0.62,0.728,0.814,0.878,0.925,0.957,0.979,0.992,1,1.004,1.006,1.006,1.006,1.005,1.004,1.003,1.002,1.002,1.001,1.001,1,1,1,1);
+  --dur-state: 200ms;     /* color, opacity, focus */
+  --dur-move: 450ms;      /* hover lift, menus, morphs */
+  --dur-enter: 700ms;     /* sections and heroes arriving */
+  --stagger: 70ms;
+  --reveal-distance: 28px;
+  --lift: -4px;
+}
+
+/* States: every interactive element eases between them. */
+:where(a, button, input, select, textarea, summary, [role="button"]) {
+  transition: color var(--dur-state), background-color var(--dur-state), border-color var(--dur-state),
+    box-shadow var(--dur-state), opacity var(--dur-state);
+}
+/* .m-press gives under the finger; .m-lift rises under the pointer. They can be combined. */
+.m-press, .m-lift {
+  transition: color var(--dur-state), background-color var(--dur-state), border-color var(--dur-state),
+    box-shadow var(--dur-move) var(--ease-out), scale var(--dur-move) var(--ease-spring), translate var(--dur-move) var(--ease-spring);
+}
+
+/* Above the fold: plays on first paint, staggered with style="--i:1". Not on the LCP element:
+   that one uses .m-enter-lcp, which never goes through opacity 0. */
+.m-enter { animation: m-enter var(--dur-enter) var(--ease-out) calc(var(--i, 0) * var(--stagger)) backwards; }
+.m-enter-lcp { animation: m-settle var(--dur-enter) var(--ease-out) backwards; }
+
+/* Below the fold: <section data-reveal>, or data-reveal="fade | scale | wipe";
+   data-reveal-group staggers its children. */
+.m-wait { opacity: 0; }
+.m-in { animation: m-enter var(--dur-enter) var(--ease-out) calc(var(--i, 0) * var(--stagger)) backwards; }
+.m-in[data-reveal="fade"] { animation-name: m-fade; }
+.m-in[data-reveal="scale"] { animation-name: m-scale; }
+.m-in[data-reveal="wipe"] { animation-name: m-wipe; }
+
+/* Long pages: the browser skips layout and paint of far sections. Set --defer-height close to the real one. */
+.m-defer { content-visibility: auto; contain-intrinsic-size: auto var(--defer-height, 800px); }
+
+@keyframes m-enter { from { opacity: 0; translate: 0 var(--reveal-distance); } }
+@keyframes m-settle { from { translate: 0 var(--reveal-distance); scale: .985; } }
+@keyframes m-fade { from { opacity: 0; } }
+@keyframes m-scale { from { opacity: 0; scale: .94; } }
+@keyframes m-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes m-drift { from { translate: 0 var(--drift, 24px); } to { translate: 0 calc(var(--drift, 24px) * -1); } }
+
+@media (hover: hover) { .m-lift:hover { translate: 0 var(--lift); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .m-press:active { scale: .96; }
+  @supports (animation-timeline: view()) {
+    .m-drift { animation: m-drift linear both; animation-timeline: view(); }
+  }
+}
+
+/* Reduced motion keeps the fades and drops everything that travels, scales or loops. */
+@media (prefers-reduced-motion: reduce) {
+  .m-enter, .m-in, .m-in[data-reveal] { animation: m-fade var(--dur-state) ease-out; }
+  .m-enter-lcp { animation: none; }
+  .m-lift:hover { translate: none; }
+}
+
+@media print { .m-wait { opacity: 1; } }

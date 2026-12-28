@@ -90,12 +90,29 @@ Base unit **4px** (convention; also Tailwind's spacing base), all spacing in mul
 | Item | Value | Source |
 |---|---|---|
 | Micro-interactions | Spring | spec |
-| Spring parameters | stiffness 300, damping 30, mass 1 | convention (a common UI spring; retune per component) |
+| Spring parameters | stiffness 300, damping 30, mass 1 (in CSS, the kit's `--ease-spring`, which bounces about the same) | convention (a common UI spring; retune per component) |
 | Hover glow | subtle: `box-shadow: 0 0 24px rgb(139 92 246 / 0.35)` | spec (subtle glow) + convention (values) |
 | Glassmorphism on cards | `background: rgb(255 255 255 / 0.06); backdrop-filter: blur(12px); border: 1px solid rgb(255 255 255 / 0.12)` | spec (glassmorphism) + convention (values) |
 | Reduced motion | Turn off the spring and the animated glow; keep a plain opacity fade | `prefers-reduced-motion` |
 
+```css
+:root {
+  --dur-state: 160ms;
+  --dur-move: 450ms;
+  --dur-enter: 700ms;
+  --reveal-distance: 32px;
+}
+```
+
 Text on a glass card must be re-measured against the card's real blended background; the values above are not a guarantee.
+
+## Depth and signature
+
+All values are **convention**. The hero ideas are starting points: adapt one to the project's subject, or find a better one ([../craft.md](../craft.md)). How the tokens are used: [../motion.md](../motion.md).
+
+- **Depth**: light in the dark. One light source per view (a wide radial gradient of the accent at 10-20%), glass only where there is something behind it, a 1px light upper edge on cards, and fine grain so the gradients don't band.
+- **Hero ideas**: the product working (a terminal that types a real command, a panel whose data arrives, a diagram whose connections light up), tilting slightly with the scroll; a CSS or canvas field drawn from what the product does; a HyperFrames film of the product when the choreography calls for it.
+- **While scrolling**: a section that stays pinned while its steps change, figures that count once, and glow that follows the pointer on the card under it.
 
 ## General rules that apply (inherited from `professional-web-design`)
 

@@ -13,6 +13,7 @@ description: Apply when writing the HTML/CSS/JS of a web interface to meet WCAG 
 - Visible focus, always
 - Touch target ≥24×24px (new criterion in 2.2)
 - `<label>` associated with every input, not only a placeholder
+- Anything that moves by itself for more than 5 seconds can be paused (2.2.2), and `prefers-reduced-motion` removes travel, parallax and loops
 
 ## Must never assume
 

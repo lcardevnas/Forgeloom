@@ -13,6 +13,8 @@ description: Apply when writing the HTML/CSS/JS of a web page to meet Google's "
 - INP ≤200ms (no blocking JS on interaction)
 - CLS ≤0.1 (explicit `width`/`height` or `aspect-ratio` before loading)
 - Modern formats (WebP/AVIF) with fallback
+- Loading on scroll: `content-visibility: auto` with `contain-intrinsic-size` on long sections, heavy modules imported when near the viewport
+- Hero film: the poster carries the LCP and the video loads after the page; the LCP element never starts at `opacity: 0` (Chromium does not count it until it is visible)
 
 ## Must never assume
 

@@ -4,22 +4,30 @@ Part of `professional-apple-ui`. `$SKILL` is the skill's folder (see `project-se
 
 ## Mockups
 
-A mockup settles layout, hierarchy and wording while changing them is still cheap. The user approves the mockup, not the idea. Keep approved mockups in `docs/ui-references/mockups/`; they are the reference each built screen is compared against.
+A mockup settles layout, hierarchy, wording and the signature moment while changing them is still cheap. The user chooses between mockups, not between descriptions.
+
+- **A new screen gets 2 or 3 alternatives** (`library-a.html`, `library-b.html`…) that differ in what leads the screen, the layout and the signature moment, not only in color. Say in a line each what they bet on, recommend one, and wait.
+- **A reworked screen** gets the proposal next to the current one, or alternatives if the layout is open.
+- **No style chosen yet:** make the alternatives of the app's own main screen, each in a different style, so the user picks the look on their app and not on a generic dashboard. The gallery stays available for the other styles.
+- After the pick, keep the chosen file as `<screen>.html` and delete the alternatives you made.
+
+Keep approved mockups in `docs/ui-references/mockups/`; they are the reference each built screen is compared against.
 
 ```bash
 python3 "$SKILL/scripts/mockup_kit.py" starter docs/ui-style.json docs/ui-references/mockups/library.html --platform macos --title "Library"
 ```
 
-The starter has the style's tokens as CSS variables, the component classes (`.card`, `.hero`, `.chip.info`, `.btn.primary`, `.btn.secondary` (on the canvas and in toolbars), `.btn.ghost` (inside cards only), `.search`, `.circle.plan`, `.num`, `.t1`/`.t2`/`.t3`, `.bar`, `.row`, `.tile`), a light/dark toggle, and a frame: a 1280×800 window with a sidebar and toolbar, or a 393×852 phone with a tab bar. Build the screen inside `<!-- screen -->`. For icons, the Tabler webfont is linked; pick glyphs that match the SF Symbol you'll use.
+The starter has the style's tokens as CSS variables, the component classes (`.card`, `.hero`, `.chip.info`, `.btn.primary`, `.btn.secondary` (on the canvas and in toolbars), `.btn.ghost` (inside cards only), `.search`, `.circle.plan`, `.num`, `.t1`/`.t2`/`.t3`, `.bar`, `.row`, `.tile`), the style's own springs (`.enter` with `style="--i:1"` to stagger, `.lift` on tappable cards, `var(--move)` for your own transitions and keyframes), a light/dark toggle, and a frame: a 1280×800 window with a sidebar and toolbar, or a 393×852 phone with a tab bar. Build the screen inside `<!-- screen -->`. For icons, the Tabler webfont is linked; pick glyphs that match the SF Symbol you'll use.
 
 Rules for mockups:
 
 - **Same tokens as the app.** Use only the CSS variables and the type scale; add no new colors. If a mockup needs a color the style lacks, that's a style decision to take to the user.
 - **Real content.** Use real names, real numbers and the longest realistic strings, plus the translated version of the longest label. Lorem ipsum hides every truncation problem.
 - **Show the hard states** as extra frames or toggles: empty, error, many items, and the narrowest column.
-- **Nothing overflows,** not even by a pixel. Check every card edge at the frame's width. A button row that doesn't fit gets its fallback now (wrap, stack or a shorter label), not in SwiftUI later.
+- **Nothing overflows,** not even by a pixel, and nothing is squashed or cut off to fit: the frame scrolls when there is more content. Check every card edge at the frame's width. A button row that doesn't fit gets its fallback now (wrap, stack or a shorter label), not in SwiftUI later.
+- **It moves.** Entrances, press, hover and the signature moment work in the mockup, with a `prefers-reduced-motion` version, because the user is choosing those too.
 - **Show both modes** before asking for the OK. The toggle is there for that.
-- A mockup settles layout, hierarchy and wording; it does not settle native rendering (system fonts, materials, control metrics, toolbar and sidebar behavior, Dynamic Type). Where the built screen differs for a native reason, the screenshot is right: keep the SwiftUI and update the mockup to match. Where it differs because the layout drifted, fix the SwiftUI.
+- A mockup settles layout, hierarchy and wording; it does not settle native rendering (glass, system fonts, materials, control metrics, toolbar and sidebar behavior, Dynamic Type). Where the built screen differs for a native reason, the screenshot is right: keep the SwiftUI and update the mockup to match. Where it differs because the layout drifted, fix the SwiftUI.
 
 ## Demo seed
 
@@ -56,6 +64,7 @@ Open the PNGs (`screenshots/<timestamp>/`) and look at each changed one. Don't s
 3. **Words.** No raw identifiers, and correct case: Title Case on buttons, menus and window titles; sentence case everywhere else.
 4. **Tokens.** Radii, padding and type sizes look like the mockup, with no stray gray text on a tint.
 5. **Dark.** The dark screenshot gets its own pass. It must look designed, not inverted, and secondary text must stay readable.
-6. **States.** Empty, loading, error and many items: each one has a screenshot and each one looks intended.
+6. **Motion.** Not in the PNGs: run the app and go through [motion.md](motion.md), *Checking it*.
+7. **States.** Empty, loading, error and many items: each one has a screenshot and each one looks intended.
 
 Fix what you find and rerun only those sections. When you report back, name the screenshots you looked at and what you changed after looking. "Built and tests pass" says nothing about how a screen looks.

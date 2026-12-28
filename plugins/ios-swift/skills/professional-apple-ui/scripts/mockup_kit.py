@@ -17,8 +17,12 @@ import sys
 sys.dont_write_bytecode = True  # keep the plugin folder free of __pycache__
 import html
 import json
+import math
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from colorlib import contrast  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The plugin's `knowledge` link points at knowledge/ios-swift, so this resolves both
@@ -57,8 +61,42 @@ def kebab(name):
     return "".join("-" + c.lower() if c.isupper() else c for c in name)
 
 
+def depth(tokens):
+    """Depth tokens derived from a mode's colors, so every style (custom ones too) has them."""
+    dark_mode = contrast(tokens["canvas"][:7], "#FFFFFF") > contrast(tokens["canvas"][:7], "#000000")
+    dark_label = contrast(tokens["onHero"][:7], "#FFFFFF") > contrast(tokens["onHero"][:7], "#000000")
+    return {
+        "cardShadow": "#00000052" if dark_mode else tokens["text"][:7] + "17",
+        "cardEdge": "#FFFFFF12" if dark_mode else "#FFFFFF00",
+        # Light behind dark text, shade behind light text: onHero contrast can only go up.
+        "heroLight": "#FFFFFF73" if dark_label else "#00000040",
+    }
+
+
+def bounce(style):
+    """How springy the style moves: it follows the corners (crisp, soft, rounder)."""
+    hero = style["radius"]["hero"]
+    return 0.0 if hero <= 20 else 0.15 if hero <= 28 else 0.28
+
+
+def spring_css(amount, duration):
+    """SwiftUI's .spring(duration:bounce:) as (CSS linear() easing, settle time in ms)."""
+    w, z = 2 * math.pi / duration, 1 - amount
+    wd = w * math.sqrt(1 - z * z)
+
+    def x(t):
+        swing = math.cos(wd * t) + z * w / wd * math.sin(wd * t) if wd else 1 + w * t
+        return 1 - math.exp(-z * w * t) * swing
+    end = 9 / (z * w)
+    points = ",".join(f"{x(end * i / 28):.3f}".rstrip("0").rstrip(".") for i in range(28))
+    return f"linear({points},1)", round(end * 1000)
+
+
 def token_block(tokens, style, scope=""):
-    lines = [f"--{kebab(k)}:{v};" for k, v in tokens.items()]
+    lines = [f"--{kebab(k)}:{v};" for k, v in {**tokens, **depth(tokens)}.items()]
+    for name, seconds in (("press", 0.22), ("move", 0.42), ("enter", 0.6)):
+        curve, ms = spring_css(bounce(style), seconds)
+        lines.append(f"--{name}:{ms}ms {curve};")
     body, head = FONTS[style["font"]]
     r = style["radius"]
     lines += [f"--font:{body};", f"--font-head:{head};",
@@ -75,8 +113,8 @@ COMPONENTS = """
 *{box-sizing:border-box;margin:0}
 body{font-family:var(--font);color:var(--text);background:var(--canvas);-webkit-font-smoothing:antialiased}
 h1,h2,h3,.head{font-family:var(--font-head)}
-.card{background:var(--card);border-radius:var(--r-card);padding:22px}
-.hero{background:var(--hero);color:var(--on-hero);border-radius:var(--r-hero);padding:26px}
+.card{background:var(--card);border-radius:var(--r-card);padding:22px;box-shadow:0 6px 24px var(--card-shadow),inset 0 0 0 1px var(--card-edge)}
+.hero{background:radial-gradient(ellipse 110% 110% at 100% 0,var(--hero-light),transparent),var(--hero);box-shadow:0 10px 36px var(--card-shadow);color:var(--on-hero);border-radius:var(--r-hero);padding:26px}
 .hero .chip{background:var(--chip-on-hero);color:var(--on-hero)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;white-space:nowrap}
 .chip.brand{background:var(--brand-tint);color:var(--on-brand-tint)}
@@ -104,6 +142,16 @@ h1,h2,h3,.head{font-family:var(--font-head)}
 .tile{border-radius:var(--r-tile);background:var(--well)}
 .row{display:flex;align-items:center;gap:14px;padding:12px 0}
 .row+.row{border-top:1px solid var(--line)}
+/* Motion, same springs as Motion.swift. .enter: style="--i:0", 1, 2… staggers siblings. .lift: tappable cards. */
+.btn,.lift{transition:scale var(--press),translate var(--move),box-shadow var(--move)}
+.btn:active{scale:.95} .lift:active{scale:.975}
+.lift:hover{translate:0 -3px;box-shadow:0 16px 40px var(--card-shadow),inset 0 0 0 1px var(--card-edge)}
+.bar i{transform-origin:left;animation:grow var(--enter) .3s backwards}
+.enter{animation:enter var(--enter) calc(var(--i,0)*50ms) backwards}
+@keyframes enter{from{opacity:0;translate:0 18px;scale:.98}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.enter{animation:fade .25s ease-in-out} .bar i{animation:none} .btn,.lift{transition:none} .btn:active,.lift:active{scale:none} .lift:hover{translate:none}}
 """
 
 
@@ -190,13 +238,13 @@ def starter(ref, out, platform="macos", title="Screen"):
     s = load_style(ref)
     if platform == "ios":
         frame = """.frame{width:393px;height:852px;margin:24px auto;border-radius:48px;overflow:hidden;background:var(--canvas);box-shadow:0 30px 80px rgba(0,0,0,.3);display:flex;flex-direction:column}
-.status{height:54px;flex:none}.content{flex:1;overflow:hidden;padding:8px 16px 16px}.tabbar{height:83px;flex:none;border-top:1px solid var(--line);background:var(--sidebar)}"""
+.status{height:54px;flex:none}.content{flex:1;overflow:auto;padding:8px 16px 16px}.content>*{flex-shrink:0}.tabbar{height:83px;flex:none;border-top:1px solid var(--line);background:var(--sidebar)}"""
         body = '<div class="frame"><div class="status"></div><div class="content">\n  <!-- screen -->\n</div><div class="tabbar"></div></div>'
     else:
         frame = """.window{width:1280px;height:800px;margin:24px auto;border-radius:14px;overflow:hidden;display:flex;background:var(--canvas);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .sidebar{width:240px;background:var(--sidebar);padding:14px 12px;flex:none;border-right:1px solid var(--line)}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}.toolbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line);flex:none}
-.content{flex:1;overflow:hidden;padding:26px 36px}"""
+.content{flex:1;overflow:auto;padding:26px 36px}.content>*{flex-shrink:0}"""
         body = '<div class="window"><aside class="sidebar"></aside><div class="main"><div class="toolbar"><h1 class="t1" style="margin-right:auto">' + html.escape(title) + '</h1></div><div class="content">\n  <!-- screen -->\n</div></div></div>'
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>{ICONS}

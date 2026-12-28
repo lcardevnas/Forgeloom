@@ -1,23 +1,36 @@
 import SwiftUI
 
 // The shared components every screen reuses, built only from Theme.swift
-// tokens. Copied from Forgeloom's professional-apple-ui skill; extend them here rather
+// and Motion.swift tokens. Copied from Forgeloom's professional-apple-ui skill; extend them here rather
 // than restyling per screen.
 
 extension View {
-    /// A card: `card` fill, `Radius.card`, `Spacing.cardPadding`. No border, no shadow.
+    /// A card: `card` fill, `Radius.card`, `Spacing.cardPadding`, soft depth from the style.
     func card(padding: CGFloat = Spacing.cardPadding) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppTheme.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+            .background {
+                let shape = RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                shape.fill(AppTheme.card)
+                    .strokeBorder(AppTheme.cardEdge, lineWidth: 1)
+                    .shadow(color: AppTheme.cardShadow, radius: 12, y: 6)
+            }
     }
 
-    /// The one hero card per screen.
+    /// The one hero card per screen. `heroLight` always moves the fill away from the
+    /// text color, so the measured `onHero` contrast can only go up.
     func heroCard() -> some View {
         self.padding(Spacing.heroPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(AppTheme.onHero)
-            .background(AppTheme.hero, in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
+            .background {
+                let shape = RoundedRectangle(cornerRadius: Radius.hero, style: .continuous)
+                shape.fill(AppTheme.hero)
+                    .overlay {
+                        shape.fill(EllipticalGradient(colors: [AppTheme.heroLight, .clear], center: .topTrailing, endRadiusFraction: 1.1))
+                    }
+                    .shadow(color: AppTheme.cardShadow, radius: 18, y: 10)
+            }
     }
 
     /// The window/screen background.
@@ -68,12 +81,14 @@ struct StatusChip: View {
 
     var body: some View {
         Label(title, systemImage: symbol)
+            .contentTransition(.symbolEffect(.replace))
             .font(.caption.weight(.semibold))
             .lineLimit(1)
             .padding(.horizontal, Spacing.m)
             .padding(.vertical, Spacing.xs + 1)
             .foregroundStyle(role.text)
             .background(role.fill, in: Capsule())
+            .animation(Motion.state, value: title)
             .accessibilityElement(children: .combine)
     }
 }
@@ -87,10 +102,12 @@ struct CountBadge: View {
         Text(count, format: .number)
             .font(.caption2.weight(.bold))
             .monospacedDigit()
+            .contentTransition(.numericText(value: Double(count)))
             .padding(.horizontal, Spacing.s)
             .padding(.vertical, 2)
             .foregroundStyle(role.text)
             .background(role.fill, in: Capsule())
+            .animation(Motion.move, value: count)
     }
 }
 
@@ -118,6 +135,7 @@ struct CapsuleButtonStyle: ButtonStyle {
     init(_ kind: Kind) { self.kind = kind }
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -129,6 +147,9 @@ struct CapsuleButtonStyle: ButtonStyle {
             .background(background, in: Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
             .contentShape(Capsule())
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.95 : 1)
+            .animation(Motion.press, value: configuration.isPressed)
+            .animation(Motion.state, value: isEnabled)
     }
 
     private var foreground: Color {
@@ -186,6 +207,7 @@ struct PillProgressBar: View {
             }
         }
         .frame(height: 6)
+        .animation(Motion.move, value: value)
         .accessibilityElement()
         .accessibilityValue(Text(value, format: .percent.precision(.fractionLength(0))))
     }

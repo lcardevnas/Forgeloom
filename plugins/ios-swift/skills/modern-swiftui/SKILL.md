@@ -11,7 +11,7 @@ description: Apply when writing or modifying SwiftUI views: @Observable, decompo
 
 - `@Observable` (Observation) instead of `ObservableObject`/`@Published`, unless the project already uses that pattern
 - Break `body` into subviews when it exceeds ~30-40 lines
-- `.spring()` for direct user interactions, `.easeInOut` for state transitions
+- `.spring()` for direct user interactions and movement, `.easeInOut` for fades and color, `keyframeAnimator` for a short sequence after an event; no state change without a transition, and always a Reduce Motion version (`professional-apple-ui` has the tokens)
 - Accessibility built in as you write (`accessibilityLabel`/`accessibilityHint`, Dynamic Type respected)
 
 ## Must never assume
