@@ -45,9 +45,9 @@ There are two levels: the canvas, and the cards on it. An image well inside a ca
 | Literary, calm | New York on headings (`serif`) | Reading, journaling, culture, crafts |
 | Technical | SF Mono on codes, times and figures only (`.monospaced()`) | Developer and measurement tools |
 | Sporting, compact | SF Pro with `.fontWidth(.condensed)` or `.expanded` on large numbers and titles | Fitness, timing, motorsport |
-| A brand's own | A bundled font on titles; body stays on SF | Apps with an established brand |
+| A brand's own | A bundled free font on titles; body stays on SF | Apps with an established brand |
 
-System faces come first: they cover every system language, adjust their optical size and weigh nothing. A bundled font needs a license for apps, the characters of every language shipped, the file in the target and in `UIAppFonts` (`ATSApplicationFontsPath` on macOS), and Dynamic Type through `relativeTo:`. Put it next to the theme, never in views:
+System faces come first: they cover every system language, adjust their optical size and weigh nothing. A bundled font needs a free license (below), a TTF or OTF file, the characters of every language shipped, the file in the target and in `UIAppFonts` (`ATSApplicationFontsPath` on macOS), and Dynamic Type through `relativeTo:`. Put it next to the theme, never in views:
 
 ```swift
 extension AppTheme {
@@ -57,18 +57,41 @@ extension AppTheme {
 }
 ```
 
+**Only fonts that are free to distribute.** Two sources, nothing else:
+
+- **The system faces** (SF Pro, SF Rounded, SF Mono, New York), through the system APIs. Never bundle, convert or host their files: Apple licenses them for its own platforms only.
+- **Open-license fonts** (SIL OFL, Apache 2.0), for example from Google Fonts. Read the license that comes with the file, keep it next to the font in the repo and ship its text in the app's acknowledgements. If it reserves the font name, ship the file unmodified.
+
+"Free for personal use", trial and desktop-only fonts are not free to distribute, and neither are the other fonts that come with macOS. If the brand uses a commercial font, say so and propose the closest open one; don't put the commercial one in a mockup. If the license cannot be confirmed, don't use the font.
+
+**What Apple platforms can and cannot set.** Mockups stay inside these limits, because a browser fakes what is missing:
+
+| Face | Weights | Italic | Widths (`.fontWidth`) |
+| --- | --- | --- | --- |
+| SF Pro | Ultralight to Black | Yes | Compressed, condensed, standard, expanded |
+| SF Rounded | Ultralight to Black | No | Standard only |
+| New York | Regular to Black, nothing lighter | Yes | Standard only |
+| SF Mono | Light to Heavy | Yes | Standard only |
+| Bundled font | Only the files in the target, never a faked bold or italic | Only if its file is bundled | Only if the font has them |
+
+- **Line height** is the text style's. `.lineSpacing` adds to it and never tightens it, so no display titles with lines closer than the default.
+- **Letter spacing** is the font's own; the system faces adjust it by size. Use `.tracking` only on short uppercase labels, in points.
+- **Not in SwiftUI `Text`**: justified text, balanced line breaks (`text-wrap`), outlined letters, drop caps, text wrapping around a shape.
+- **Sizes**: on iOS every text grows with Dynamic Type, so no layout may depend on a title fitting on one line. macOS text styles are smaller than on iOS: never reuse an iPhone mockup's sizes for the Mac.
+
 At most two families. Try the longest real title in the second language and at the largest text size.
 
 **Using it.** Use the style's font design everywhere (`AppTheme.bodyDesign` at the root, `AppTheme.headingDesign` on titles). Build hierarchy from heavy weights, not from many sizes, and use at most three sizes per screen. Map everything onto text styles, so Dynamic Type (iOS) and accessibility sizes keep working:
 
-| Role | Text style | Roughly |
-| --- | --- | --- |
-| Page greeting / title | `.largeTitle.bold()` | 32 bold |
-| Section header | `.title3.bold()` | 18 bold |
-| Card title | `.headline` | 15–17 semibold |
-| Stat number | `.title.bold()` with `.monospacedDigit()` | 28 bold |
-| Body, meta | `.body` / `.subheadline` in `text2` | 13–15 regular |
-| Chips, badges | `.caption.weight(.semibold)` | 11–12 semibold |
+| Role | Text style | iOS | macOS |
+| --- | --- | --- | --- |
+| Page greeting / title | `.largeTitle.bold()` | 34 | 26 |
+| Section header | `.title3.bold()` | 20 | 15 |
+| Card title | `.headline` | 17 | 13 |
+| Stat number | `.title.bold()` with `.monospacedDigit()` | 28 | 22 |
+| Body, meta | `.body` / `.subheadline` in `text2` | 17 / 15 | 13 / 11 |
+| Buttons | `CapsuleButtonStyle`: semibold `.subheadline` on iOS, `.body` on macOS | 15 | 13 |
+| Chips, badges | `.caption.weight(.semibold)` | 12 | 10 |
 
 ## Spacing
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 // The shared components every screen reuses, built only from Theme.swift
 // and Motion.swift tokens. Copied from Forgeloom's professional-apple-ui skill; extend them here rather
-// than restyling per screen.
+// than restyling per screen. The mockup classes in mockup_kit.py have the same metrics.
 
 extension View {
     /// A card: `card` fill, `Radius.card`, `Spacing.cardPadding`, soft depth from the style.
@@ -134,12 +134,19 @@ struct CapsuleButtonStyle: ButtonStyle {
     let kind: Kind
     init(_ kind: Kind) { self.kind = kind }
 
+    // `.subheadline` is 15 pt on iOS but only 11 pt on macOS, where buttons use the 13 pt body size.
+    #if os(macOS)
+    private static let font = Font.body
+    #else
+    private static let font = Font.subheadline
+    #endif
+
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(Self.font.weight(.semibold))
             .lineLimit(1)
             .padding(.horizontal, Spacing.l)
             .padding(.vertical, Spacing.s)
