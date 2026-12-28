@@ -18,7 +18,7 @@ These apply to every project, whatever the stack.
 - **Cross-repo work.** If a feature needs work in another repo (an endpoint, a field or a screen on another platform), never edit that repo: create the shared spec at `<contracts>/specs/<feature>.md`, or extend the existing one, with a group for that platform, so its session finds the work there. The contracts repo comes from *Related repositories* in `AGENTS.md`; if the section is missing, ask.
 - **Next steps.** When asked what is next, read the unticked `- [ ]` items in this repo's `specs/` and in this repo's group of each spec in `<contracts>/specs/`, and report them with the open questions. If the contracts repo is not reachable, say so; never guess its location.
 - **Challenge decisions.** If you think the user's decision is wrong or a clearly better option exists, say so before acting: state the concern in a sentence or two, show the better way and its trade-off, and let the user decide. Raise it once; if they confirm their choice, follow it without bringing it up again. Speak up for real risks (security, data loss, rework, breaking the spec-first or contract-first flow), not for matters of taste.
-- **Design.** The look of a UI (theme, colors, fonts, variant) is the user's decision. Before writing or restyling any page or screen, use the design `AGENTS.md` declares (`Design theme:` or `UI style:`) or the one already in the code, as it is. If neither exists, ask which look they want and wait: write no UI file and record nothing until they answer, and if nobody can answer, end with the question. A request to build a page or screen is not a choice of look; "you choose" is.
+- **Design.** The look of a UI (theme, colors, fonts, variant) is the user's decision. Use the design `AGENTS.md` declares (`Design theme:` or `UI style:`) or the one already in the code, as it is. If neither exists, ask by showing: make 2-3 self-contained, animated HTML mockups of the real page or screen in `docs/ui-references/mockups/`, each with a different idea drawn from the product's subject, recommend one and wait. Until they pick, write no other UI file and record nothing; if nobody can answer, end with the mockups and the question. A new or reworked page or screen in a project that already has a design also gets mockups to choose from. A request to build a page or screen is not a choice of look; "you choose" is, and then you build your recommendation. With no directives the result is still studio work: depth, one signature element, a smooth transition on every state change, and a reduced-motion version.
 - **Code.** Before adding a file, abstraction, config option or dependency, state in one line the simplest version that works without it and why that is not enough; if you cannot, build the simple version. Stay inside the task: no drive-by refactors, renames or reformatting. Remove what you replace: no dead or commented-out code, unused imports or `_old` copies. No defensive code for cases the caller cannot trigger; validate at system boundaries. Comments only for the non-obvious why, never to restate the code. Scratch work goes outside the repo.
 - **Tests.** Test behaviour, not lines: a few tests on the main path plus the one edge case that would really hurt (auth, money, data loss, the bug being fixed). Extend an existing test before adding a new file; do not test framework behaviour, constants or getters. Run only the tests for what you touched, unless the user or CI asks for the full suite.
 - **Final summaries.** When you finish, say what changed and what needs the user's decision or review (open questions, failures, skipped steps). Go straight to the point: **never** add long explanations or re-describe features unless the user asks for them.
@@ -53,25 +53,29 @@ These apply to every project, whatever the stack.
 - **Must include**:
   - `@Observable` (Observation) instead of `ObservableObject`/`@Published`, unless the project already uses that pattern
   - Break `body` into subviews when it exceeds ~30-40 lines
-  - `.spring()` for direct user interactions, `.easeInOut` for state transitions
+  - `.spring()` for direct user interactions and movement, `.easeInOut` for fades and color, `keyframeAnimator` for a short sequence after an event; no state change without a transition, and always a Reduce Motion version (`professional-apple-ui` has the tokens)
   - Accessibility built in as you write (`accessibilityLabel`/`accessibilityHint`, Dynamic Type respected)
 - **Must never assume**:
   - That `@Observable` is available without checking the deployment target (requires iOS 17+)
   - A visual style without checking whether the project already has its own design system; if none is defined, the user picks it before any screen is written (see `professional-apple-ui`)
 
 ### `professional-apple-ui`
-- **Objective**: Polished, native, consistent Apple UI: a soft card-based look from ONE of 10 styles (or a custom one) as design tokens, an HTML mockup approved before SwiftUI, and a screenshot tour looked at in light and dark before a screen counts as done. Details in `design-system/` (setup, visual system, macOS, iOS, copy and localization, review loop, one file per style).
+- **Objective**: Polished, native, consistent Apple UI: a soft card-based look from ONE of 10 styles (or a custom one) as design tokens, with depth and motion, 2-3 animated HTML mockups to choose from before SwiftUI, and a screenshot tour looked at in light and dark before a screen counts as done. Details in `design-system/` (setup, visual system, motion, macOS, iOS, copy and localization, review loop, one file per style).
 - **Must include**:
   - The style recorded once per project (`UI style: <id>` in `AGENTS.md`, tokens in `docs/ui-style.json`, `Theme.swift` generated from them); every color, spacing, radius and font size from those tokens
-  - Per screen: a design brief (primary action, hierarchy, ASCII wireframe), an approved HTML mockup for a new or reworked screen, then the screenshot tour for the touched sections in light and dark, reviewed against the checklist
+  - Per screen: a design brief (primary action, hierarchy, signature moment, ASCII wireframe), HTML mockups the user chooses from for a new or reworked screen (2-3 alternatives for a new one), then the screenshot tour for the touched sections in light and dark, reviewed against the checklist
   - Native structure (`NavigationSplitView`/`TabView`, `.inspector`, `Form`, `Table`/`List`, `ContentUnavailableView`, SF Symbols), one primary action per screen, confirmed destructive actions
   - Status as a chip (tint + its own text color + symbol + word), display names for every enum, every string translated
+  - Motion on every change of state, from the `Motion` tokens: springs for what is touched or moves, ease for fades and color, keyframes for the signature moment, success and error, reveals while scrolling; each with a Reduce Motion version (`design-system/motion.md`)
+  - A typeface chosen for the app's subject and compared in the mockups (SF Pro, Rounded, New York, widths, or a licensed bundled font that scales with Dynamic Type)
+  - Soft depth from the shared components, and one signature moment drawn from what the app is about
   - Empty, loading, error and many-items states for every screen
 - **Must never**:
   - Build several screens in one pass, or call a screen done without looking at its screenshots
   - Let a view overlap another or extend outside its container, in any state or language
+  - Loop a decorative animation, or make the user wait for one
 - **Must never assume**:
-  - A style: it comes from the project's `AGENTS.md`/`docs/ui-style.json`, its existing design in code (used as it is, `UI style: existing, <path>`) or the user's pick. **If nothing is defined, ask and wait before writing any file** (10 styles, a custom one, or the plain system look, `UI style: system`); if the user cannot answer, end with the question
+  - A style: it comes from the project's `AGENTS.md`/`docs/ui-style.json`, its existing design in code (used as it is, `UI style: existing, <path>`) or the user's pick. **If nothing is defined, ask by showing**: mockups of the app's own main screen in 2-3 styles, plus the other styles, a custom one or the plain system look (`UI style: system`). Those mockups are the only files until the user picks; if they cannot answer, end with the mockups and the question
   - That a color pair passes contrast unless the style's file lists it as measured
   - That a screen fits because it fits in English at the default size (check the second language, the smallest window or iPhone, the largest text size)
 
@@ -147,6 +151,7 @@ These apply to every project, whatever the stack.
   - Dynamic Type without truncation or broken layout up to large sizes
   - Logical VoiceOver order, grouping where appropriate
   - Touch targets ≥44×44pt
+  - Reduce Motion: every animation that travels, zooms or bounces falls back to a fade; no decorative loops
 - **Must never**:
   - Mark a flow as accessible without describing the walkthrough with VoiceOver on
 

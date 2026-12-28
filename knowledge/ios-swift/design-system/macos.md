@@ -39,7 +39,7 @@ The model is Photos, Pixelmator Pro and Finder: a sidebar, a toolbar, selection,
 
 - **Every list or grid supports selection,** including multi-select (⌘-click and ⇧-click), a context menu that mirrors the toolbar's actions, and batch actions for the selection ("Process 8 Designs").
 - **Keyboard:** every command is in the menu bar (`.commands`) with a shortcut. ⌘N for new, ⌘I for import, ⌘R for run, ⌘⌫ for delete (with confirmation), Space for Quick Look on a selected item, ⌘1…⌘9 for the sidebar areas. Tab order follows the visual order.
-- **Hover** reveals secondary actions on cards and rows, never the primary ones.
+- **Hover** reveals secondary actions on cards and rows, never the primary ones, with a fade; tappable cards lift (`.hoverLift()`). Motion on the Mac is shorter and quieter than on iPhone: [motion.md](motion.md).
 - **Drag and drop** wherever it's natural (files onto the library, onto a row, onto a step), with a visible drop highlight.
 - **Progress** is determinate when the work is measurable ("Cleaning up alpha, 3 of 6") and cancellable. Use an indeterminate indicator only for external calls.
 - Without undo, destructive actions confirm and name what will be lost. With undo, prefer undo over confirmation.

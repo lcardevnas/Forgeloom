@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mockup_kit import load_style  # noqa: E402
+from mockup_kit import bounce, depth, load_style  # noqa: E402
 
 DOCS = {
     "canvas": "Window background behind cards.",
@@ -36,6 +36,9 @@ DOCS = {
     "onBrandTint": "Text on `brandTint`.",
     "primary": "Primary button fill.",
     "onPrimary": "Primary button label.",
+    "cardShadow": "Soft shadow under cards and the hero. Derived from the style.",
+    "cardEdge": "Hairline that lifts a card off a dark canvas (clear in light). Derived.",
+    "heroLight": "Light (or shade) in the hero card's corner. Derived; never lowers `onHero` contrast.",
 }
 ROLE_DOCS = {"info": "in progress, information", "plan": "planning, secondary categories",
              "attention": "needs the user's attention", "danger": "failed, destructive"}
@@ -61,9 +64,10 @@ def main():
     platform = a[3] if len(a) > 3 and a[2] == "--platform" else "both"
 
     lines = []
-    for key in style["light"]:
-        lh, la = hex_parts(style["light"][key])
-        dh, da = hex_parts(style["dark"][key])
+    light, dark = ({**style[mode], **depth(style[mode])} for mode in ("light", "dark"))
+    for key in light:
+        lh, la = hex_parts(light[key])
+        dh, da = hex_parts(dark[key])
         doc = DOCS.get(key)
         if doc is None:
             base = re.sub(r"^on|Strong$", "", key)
@@ -124,6 +128,8 @@ nonisolated enum AppTheme {{
     static let bodyDesign: Font.Design = {body_design}
     /// Headings (page title, section headers, stat numbers).
     static let headingDesign: Font.Design = {head_design}
+    /// How springy the style moves (0 = no overshoot). Used by Motion.swift.
+    static let bounce: Double = {bounce(style)}
 
     private static func adaptive(light: UInt32, dark: UInt32, lightAlpha: Double = 1, darkAlpha: Double = 1) -> Color {{
 {body}

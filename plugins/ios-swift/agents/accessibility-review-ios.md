@@ -19,6 +19,7 @@ Audit accessibility against Apple's guidelines / WCAG 2.1 AA as applicable to na
 - Dynamic Type without truncation or broken layout up to large sizes
 - Logical VoiceOver order, grouping where appropriate
 - Touch targets ≥44×44pt
+- Reduce Motion: every animation that travels, zooms or bounces falls back to a fade; no decorative loops
 
 ## Must never
 

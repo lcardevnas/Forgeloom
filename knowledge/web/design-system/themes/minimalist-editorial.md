@@ -82,20 +82,30 @@ Base unit **8px** (convention: generous whitespace suits an editorial layout); a
 | Item | Value | Source |
 |---|---|---|
 | Style | Subtle fade + slide | spec |
-| Curve | `ease-out` | spec |
-| Duration | 200-300ms | spec |
+| Curve | `ease-out`; for sections arriving, a longer-tailed one | spec + convention |
+| Duration | 200-300ms for controls, 600ms for sections arriving | spec + convention |
 | Bounce | None | spec |
-| Slide distance | 8px | convention |
+| Slide distance | 8px on controls, 16px on sections | convention |
 | Reduced motion | Drop the slide, keep a plain fade | `prefers-reduced-motion` |
 
 ```css
 :root {
-  --motion-duration-min: 200ms;
-  --motion-duration-max: 300ms;
-  --motion-easing: ease-out;
-  --motion-slide: 8px;
+  --ease-spring: var(--ease-out);   /* no bounce */
+  --dur-state: 200ms;
+  --dur-move: 300ms;
+  --dur-enter: 600ms;
+  --reveal-distance: 16px;
+  --lift: -2px;
 }
 ```
+
+## Depth and signature
+
+All values are **convention**. The hero ideas are starting points: adapt one to the project's subject, or find a better one ([../craft.md](../craft.md)). How the tokens are used: [../motion.md](../motion.md).
+
+- **Depth**: paper, not glass. Large margins, images that break the text column, a hairline and `box-shadow: 0 1px 2px rgb(26 26 26 / 0.04), 0 12px 32px rgb(26 26 26 / 0.06)` on what floats.
+- **Hero ideas**: a display headline of 4-8 times the body that arrives line by line with a wipe; the cover image shared with the article through a view transition; a drawn mark (underline, arrow, margin note) that traces itself once.
+- **While reading**: a thin progress line linked to the scroll, images with `data-reveal="wipe"`, and body text that never moves.
 
 ## General rules that apply (inherited from `professional-web-design`)
 

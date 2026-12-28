@@ -87,7 +87,27 @@ Base unit **8px** (convention: roomy, boutique feel), all spacing in multiples o
 | Parallax amount | at most 24px of travel, speed factor 0.2 | convention |
 | Shadows | Diffuse: `box-shadow: 0 8px 30px rgb(47 71 57 / 0.12)` | spec (diffuse) + convention (values, tinted with the deep green) |
 | `border-radius` | Generous: 16px on cards and images, fully rounded (`9999px`) on buttons | spec (generous) + convention (values) |
+| Entrances and hover | Unhurried: soft spring on what is touched, 800ms ease out on what arrives | convention |
 | Reduced motion | Turn the parallax off entirely | `prefers-reduced-motion` |
+
+```css
+:root {
+  --dur-state: 220ms;
+  --dur-move: 550ms;
+  --dur-enter: 800ms;
+  --stagger: 90ms;
+  --reveal-distance: 24px;
+  --drift: 24px;
+}
+```
+
+## Depth and signature
+
+All values are **convention**. The hero ideas are starting points: adapt one to the project's subject, or find a better one ([../craft.md](../craft.md)). How the tokens are used: [../motion.md](../motion.md).
+
+- **Depth**: things on a table. Overlapping photos and cut-outs with slight rotations (1-3°), paper or fabric texture at low opacity, and the diffuse shadow of the table above.
+- **Hero ideas**: a still life in layers (background, piece, hand or tool) drifting at different speeds; the making of the piece in a short silent film; an SVG stamp, thread or stitch that draws itself.
+- **While scrolling**: photos with `data-reveal="wipe"`, products that settle with `scale`, and a section on deep green to change the rhythm.
 
 ## General rules that apply (inherited from `professional-web-design`)
 

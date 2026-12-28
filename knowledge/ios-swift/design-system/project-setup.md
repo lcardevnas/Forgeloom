@@ -6,7 +6,7 @@ Part of `professional-apple-ui`. Do this before building the first screen, or wh
 
 If the app already has a design in code (theme or token type, asset-catalog colors, styled components), keep it: record `UI style: existing, <path>` once the user agrees, and skip the rest of this section and section 2. If the user wants the plain system look, record `UI style: system` and skip the same parts.
 
-Otherwise the look is the user's call, so show them the options instead of picking one, and write no file until they answer:
+Otherwise the look is the user's call, so show them the options instead of picking one: 2 or 3 mockups of the app's own main screen in different styles (see [review-loop.md](review-loop.md)), with the gallery for the rest. Until they answer, those mockups are the only files you write:
 
 ```bash
 open "$SKILL/assets/style-gallery.html"
@@ -52,9 +52,11 @@ python3 "$SKILL/scripts/mockup_kit.py" export sky-harbor > docs/ui-style.json
 python3 "$SKILL/scripts/make_theme.py" docs/ui-style.json MyApp/UI/Theme/Theme.swift --platform both   # or macos / ios
 ```
 
-This writes `AppTheme` (every token, light and dark), `Spacing` (the 4 pt scale), `Radius` and the two font designs. Apply the font design once at the root (`.fontDesign(AppTheme.bodyDesign)`), and use `AppTheme.headingDesign` on titles when it differs (serif styles). Project-specific tokens go in a separate `extension AppTheme`, so regenerating never loses them. Set the asset catalog's `AccentColor` to the style's `primary` (light and dark values), not `accent`. The system tints text with it (tab bar labels, links, toolbar buttons, `.borderless` buttons), and `accent` is too light to read as text. Use `AppTheme.accent` explicitly where a light fill is wanted: progress fills, done states and sidebar symbols.
+This writes `AppTheme` (every token, light and dark), `Spacing` (the 4 pt scale), `Radius`, the two font designs and the style's `bounce`. Apply the font design once at the root (`.fontDesign(AppTheme.bodyDesign)`), and use `AppTheme.headingDesign` on titles when it differs (serif styles). Project-specific tokens go in a separate `extension AppTheme`, so regenerating never loses them. Set the asset catalog's `AccentColor` to the style's `primary` (light and dark values), not `accent`. The system tints text with it (tab bar labels, links, toolbar buttons, `.borderless` buttons), and `accent` is too light to read as text. Use `AppTheme.accent` explicitly where a light fill is wanted: progress fills, done states and sidebar symbols.
 
-Next to the theme, copy `assets/swift/Components.swift`: the component set every screen reuses, built only from tokens. It has `.card()` / `.heroCard()` / `.pageBackground()`, `StatusChip(title, symbol:, role:)`, `CountBadge`, `IconCircle`, `CapsuleButtonStyle(.primary / .secondary / .destructive)`, `SectionHeader`, `PillProgressBar` and `CheckerboardBackground`. `ToneRole` picks a tint and its text color together, so a tint never gets the wrong text. Extend these instead of restyling per screen.
+On iOS the generated launch screen is plain white or black, so the app opens with a flash. Add a `LaunchBackground` color set with the style's `canvas` (light and dark) and an `Info.plist`, outside any synchronized folder, with `UILaunchScreen` → `UIColorName` = `LaunchBackground`; point `INFOPLIST_FILE` at it, remove `INFOPLIST_KEY_UILaunchScreen_Generation` and keep `GENERATE_INFOPLIST_FILE`.
+
+Next to the theme, copy `assets/swift/Motion.swift` (the motion tokens and modifiers; [motion.md](motion.md) says where each one goes) and `assets/swift/Components.swift`: the component set every screen reuses, built only from tokens, with press, value and status changes already animated. It has `.card()` / `.heroCard()` / `.pageBackground()`, `StatusChip(title, symbol:, role:)`, `CountBadge`, `IconCircle`, `CapsuleButtonStyle(.primary / .secondary / .destructive)`, `SectionHeader`, `PillProgressBar` and `CheckerboardBackground`. `ToneRole` picks a tint and its text color together, so a tint never gets the wrong text. Extend these instead of restyling per screen.
 
 ## 3. Appearance and localization
 
