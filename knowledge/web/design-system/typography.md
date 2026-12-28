@@ -4,7 +4,7 @@ Part of `professional-web-design`. Type carries more of a page's character than 
 
 ## How to choose
 
-1. **What the brand already has wins.** If there is a brand font, use it (checking the web license) and look only for its companion.
+1. **What the brand already has wins.** If the brand font has an open license, use it and look only for its companion. If it is commercial, say so and propose the closest open one.
 2. **Name the voice** in two or three adjectives taken from the subject ("precise, sober, nautical"), and look at what is lettered in that world: signs, labels, instruments, book covers, maps.
 3. **Say what the text has to do**: long reading, dense tables, a few huge words, code, forms. This decides the body face, before its looks.
 4. **Pick the display face for the voice and the body face for the job**, then check that they go together: clearly different in structure (serif with sans, wide with narrow, or one variable family at its extremes) and alike in proportion or period. Two similar sans faces look like a mistake.
@@ -41,5 +41,5 @@ Inter is a good body face for interfaces. As the display face it says nothing: u
 
 - Fake bold or italic: load the real style or don't use it (`font-synthesis: none` reveals it).
 - Body text in a display, condensed, very light or script face.
-- A font without knowing its license, or a commercial one the user has not bought: propose it with its open alternative.
-- Download a font without the user's OK when they have to approve downloads; a mockup can name the family and state the fallback being seen.
+- A font that is not free to distribute. Only open licenses (SIL OFL, Apache 2.0), read in the file you download and kept next to it in the repo; if the license reserves the font name, serve the files as the family publishes them. Commercial, trial and "free for personal use" fonts are out, also in a mockup, and so are Apple's system font files (`system-ui` in a font stack is fine).
+- Download a font without the user's OK when they have to approve downloads; until then, say in the mockup which fallback is being seen.

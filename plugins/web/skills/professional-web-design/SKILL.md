@@ -18,7 +18,7 @@ description: Use before writing or restyling any web page, landing page, compone
 
 ## Must include (general rules for any theme)
 
-- Fonts chosen for the subject and the job the text does, checked for languages, figures, license and weight, and compared in the mockups (`typography.md`). A theme's pair is a default; a `Fonts:` line in `AGENTS.md` overrides it
+- Fonts chosen for the subject and the job the text does, free to distribute (open license), checked for languages, figures and weight, and compared in the mockups (`typography.md`). A theme's pair is a default; a `Fonts:` line in `AGENTS.md` overrides it
 - Modular type scale (ratio 1.25 or 1.333, never loose sizes with no relationship)
 - Spacing in multiples of a base unit (4px or 8px)
 - AA contrast as a minimum, even in dark themes
@@ -31,6 +31,7 @@ description: Use before writing or restyling any web page, landing page, compone
 ## Must never
 
 - Invent a new palette per page within the same site
+- Use a commercial, trial or unlicensed font, also in a mockup
 - Use more than 2 type families without an explicit request
 - Hide content waiting for a script, animate the LCP element from opacity 0, or hijack the scroll
 - Use the marks of a template listed in `craft.md`, section 5, or invent customers, testimonials or figures

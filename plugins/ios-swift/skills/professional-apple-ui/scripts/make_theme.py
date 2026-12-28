@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mockup_kit import bounce, depth, load_style  # noqa: E402
+from mockup_kit import SPACING, bounce, depth, load_style  # noqa: E402
 
 DOCS = {
     "canvas": "Window background behind cards.",
@@ -140,12 +140,7 @@ nonisolated enum AppTheme {{
 
 /// A 4 pt scale. Nothing in a view uses another number.
 nonisolated enum Spacing {{
-    static let xs: CGFloat = 4
-    static let s: CGFloat = 8
-    static let m: CGFloat = 12
-    static let l: CGFloat = 18
-    static let xl: CGFloat = 24
-    static let xxl: CGFloat = 36
+{chr(10).join(f'    static let {k}: CGFloat = {v}' for k, v in SPACING.items())}
     /// Detail-pane insets (macOS). On iOS use the system's readable margins.
     static let pageHorizontal: CGFloat = 36
     static let pageTop: CGFloat = 26
