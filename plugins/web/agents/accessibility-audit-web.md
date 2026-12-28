@@ -1,7 +1,7 @@
 ---
 name: accessibility-audit-web
 description: Audits web HTML/CSS/JS against WCAG 2.2 AA, criterion by criterion, with concrete findings per file. Use it after writing or modifying web UI and before closing a screen or a form.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---
